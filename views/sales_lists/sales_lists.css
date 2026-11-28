@@ -1,0 +1,1445 @@
+.open {
+  background: var(--cpi-clr-ylw-1);
+  color: var(--cpi-clr-blk-1);
+}
+
+.production {
+  background: var(--cpi-clr-grn-1);
+  color: var(--cpi-clr-wht-1);
+}
+
+.delivery {
+  background: var(--cpi-clr-prp-2);
+  color: var(--cpi-clr-wht-1);
+}
+
+.ongoing {
+  background: var(--cpi-clr-grn-3);
+  color: var(--cpi-clr-wht-1);
+}
+
+.completed {
+  background: var(--cpi-clr-prp-3);
+  color: var(--cpi-clr-wht-1);
+}
+
+.late {
+  background: var(--cpi-clr-red-1);
+  color: var(--cpi-clr-wht-1);
+}
+
+body {
+  overflow: hidden !important;
+}
+body .wrap-drawing-info {
+  position: relative;
+}
+body .wrap-drawing-info .row-zoom-floor {
+  display: grid;
+  width: -moz-fit-content;
+  width: fit-content;
+  z-index: 3;
+  position: absolute;
+  top: 46px;
+  left: 7px;
+  margin-top: -3em;
+}
+body .wrap-drawing-info .row-zoom-floor .content-btn-zoom-floor button {
+  border-radius: 50%;
+  height: 45px;
+  width: 45px;
+  font-size: 16px;
+  background: var(--b7-clr-org-1) !important;
+  opacity: 0.6;
+}
+body .content-wrap {
+  display: grid;
+  grid-template-rows: max-content 1fr;
+  gap: 0px;
+}
+body .content-wrap .button-update {
+  background: var(--cpi-clr-org-1);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap .button-update:hover {
+  box-shadow: var(--main-neon-wht-light);
+}
+body .content-wrap table {
+  width: 100% !important;
+}
+body .content-wrap .table-container {
+  width: 100%;
+  padding-top: 0px;
+  max-height: 90vh;
+}
+body .content-wrap .table-container table.dataTable {
+  display: table !important;
+}
+body .content-wrap .table-container #table-sales {
+  display: none;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_scroll {
+  max-height: 80vh !important;
+  overflow: hidden !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_scroll .dataTables_scrollBody {
+  max-height: 75vh !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_paginate ul.pagination {
+  margin-top: -1em !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_info {
+  margin-top: -0.3em !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order, body .content-wrap .table-container .dataTables_wrapper .col-status_order {
+  min-width: 85px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order, body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order {
+  padding: 0.5em 1em;
+  width: 100%;
+  text-shadow: var(--main-neon-wht-light);
+  background: var(--cpi-clr-grn-1);
+  color: var(--cpi-clr-wht-1);
+  border: 0.1em solid var(--cpi-clr-wht-1);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order[value=ongoing], body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order[value=ongoing] {
+  background: var(--cpi-clr-grn-3);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order[value=completed], body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order[value=completed] {
+  background: var(--cpi-clr-prp-3);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order[value=open], body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order[value=open] {
+  background: var(--cpi-clr-ylw-1);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order[value=production], body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order[value=production] {
+  background: var(--cpi-clr-grn-1);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order[value=delivery], body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order[value=delivery] {
+  background: var(--cpi-clr-prp-2);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-job_number, body .content-wrap .table-container .dataTables_wrapper .col-job_number, body .content-wrap .table-container .dataTables_wrapper .head-new_job_number, body .content-wrap .table-container .dataTables_wrapper .col-new_job_number, body .content-wrap .table-container .dataTables_wrapper .head-reprocess_id, body .content-wrap .table-container .dataTables_wrapper .col-reprocess_id {
+  min-width: 80px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-qty, body .content-wrap .table-container .dataTables_wrapper .col-qty {
+  min-width: 10px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-target_date, body .content-wrap .table-container .dataTables_wrapper .col-target_date,
+body .content-wrap .table-container .dataTables_wrapper .head-act_date, body .content-wrap .table-container .dataTables_wrapper .col-act_date,
+body .content-wrap .table-container .dataTables_wrapper .head-order_date, body .content-wrap .table-container .dataTables_wrapper .col-order_date,
+body .content-wrap .table-container .dataTables_wrapper .head-due_date, body .content-wrap .table-container .dataTables_wrapper .col-due_date,
+body .content-wrap .table-container .dataTables_wrapper .head-due_date_order, body .content-wrap .table-container .dataTables_wrapper .col-due_date_order,
+body .content-wrap .table-container .dataTables_wrapper .head-delivery_date, body .content-wrap .table-container .dataTables_wrapper .col-delivery_date {
+  min-width: 100px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-customer_id, body .content-wrap .table-container .dataTables_wrapper .col-customer_id,
+body .content-wrap .table-container .dataTables_wrapper .head-product_name, body .content-wrap .table-container .dataTables_wrapper .col-product_name,
+body .content-wrap .table-container .dataTables_wrapper .head-product_size, body .content-wrap .table-container .dataTables_wrapper .col-product_size,
+body .content-wrap .table-container .dataTables_wrapper .head-price, body .content-wrap .table-container .dataTables_wrapper .col-price,
+body .content-wrap .table-container .dataTables_wrapper .head-amount, body .content-wrap .table-container .dataTables_wrapper .col-amount,
+body .content-wrap .table-container .dataTables_wrapper .head-spec, body .content-wrap .table-container .dataTables_wrapper .col-spec,
+body .content-wrap .table-container .dataTables_wrapper .head-drawing_id, body .content-wrap .table-container .dataTables_wrapper .col-drawing_id {
+  min-width: 250px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-qty, body .content-wrap .table-container .dataTables_wrapper .col-qty,
+body .content-wrap .table-container .dataTables_wrapper .head-price, body .content-wrap .table-container .dataTables_wrapper .col-price,
+body .content-wrap .table-container .dataTables_wrapper .head-amount, body .content-wrap .table-container .dataTables_wrapper .col-amount {
+  text-align: left;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-treatment, body .content-wrap .table-container .dataTables_wrapper .col-treatment, body .content-wrap .table-container .dataTables_wrapper .head-product_type, body .content-wrap .table-container .dataTables_wrapper .col-product_type {
+  min-width: 200px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-special_treatment, body .content-wrap .table-container .dataTables_wrapper .col-special_treatment, body .content-wrap .table-container .dataTables_wrapper .head-product_name, body .content-wrap .table-container .dataTables_wrapper .col-product_name, body .content-wrap .table-container .dataTables_wrapper .head-customer_name, body .content-wrap .table-container .dataTables_wrapper .col-customer_name {
+  min-width: 250px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-material, body .content-wrap .table-container .dataTables_wrapper .col-material {
+  min-width: 150px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-po_no, body .content-wrap .table-container .dataTables_wrapper .col-po_no, body .content-wrap .table-container .dataTables_wrapper .head-product_name, body .content-wrap .table-container .dataTables_wrapper .col-product_name {
+  min-width: 1500px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-customer_alias, body .content-wrap .table-container .dataTables_wrapper .col-customer_alias {
+  min-width: 100px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-view .btn-action, body .content-wrap .table-container .dataTables_wrapper .col-view .btn-action {
+  text-align: justify;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-spec, body .content-wrap .table-container .dataTables_wrapper .col-spec {
+  min-width: 300px;
+}
+body .content-wrap .table-container #add-sales {
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap .table-container .button-set:hover {
+  box-shadow: var(--main-neon-wht-medium);
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section {
+  display: flex;
+  gap: 0.5em;
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order {
+  border: 0.1em solid transparent;
+  font-size: var(--font-size-normal);
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order:hover {
+  border: 0.1em solid var(--cpi-clr-wht-1);
+  background: transparent;
+  color: var(--cpi-clr-wht-1);
+  filter: brightness(100%) !important;
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order.not-active {
+  filter: brightness(30%);
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order.active {
+  filter: brightness(100%) !important;
+}
+body .content-wrap .table-container #table-sales-crud #set-period-order {
+  margin-right: auto;
+}
+body .content-wrap .table-container #table-sales-crud .form-input {
+  display: flex !important;
+}
+body .content-wrap .table-container #table-sales-crud .form-input label {
+  width: 100px;
+}
+body .content-wrap .table-container #table-sales-crud .form-input span {
+  font-size: var(--font-size-x2large);
+  color: var(--cpi-clr-wht-1);
+  padding-left: 0.5em;
+  font-weight: bolder;
+  margin: auto 0px;
+}
+body .content-wrap .table-container #table-sales-crud .title-table {
+  margin-right: 2em;
+}
+body .content-wrap #order-lists-no-data {
+  background-color: var(--b7-clr-blk-2);
+  height: calc(100% - 1em);
+  border-top: 0.2em solid var(--cpi-clr-ylw-2);
+  padding: 0.5em 15em;
+  background-size: 30em;
+  display: grid;
+}
+body .content-wrap #order-lists-no-data span {
+  font-size: 2em;
+  padding-right: 5em;
+  display: flex;
+  gap: 0.5em;
+}
+body .content-wrap #order-lists-no-data span i {
+  margin: auto 0px;
+}
+body .content-wrap #order-lists-no-data {
+  display: grid;
+}
+body .content-wrap #cancel-sales, body .content-wrap #selected-detail-order {
+  display: none;
+}
+body .content-wrap #view-sales {
+  display: block;
+}
+body .content-wrap #selected-detail-order {
+  grid-template-rows: max-content max-content 1fr;
+  grid-template-columns: 1fr max-content;
+  grid-template-areas: "header header" "drawing product" "drawing process";
+  gap: 0px;
+  background-color: var(--b7-clr-blk-2);
+  height: calc(100% - 2em);
+  border-top: 0.1em solid var(--cpi-clr-wht-1);
+  border-bottom: 0.1em solid var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #customer_name-info, body .content-wrap #selected-detail-order #product_name-info {
+  background: transparent;
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-large);
+  font-weight: bolder;
+  margin-right: 2em;
+  pointer-events: none;
+}
+body .content-wrap #selected-detail-order #status_order-info, body .content-wrap #selected-detail-order #job_number-info, body .content-wrap #selected-detail-order #new_job_number-info, body .content-wrap #selected-detail-order #preview-print-drawing, body .content-wrap #selected-detail-order #preview-print-drawing, body .content-wrap #selected-detail-order #preview-print-process {
+  font-size: var(--font-size-medium);
+  border: 0.1em solid var(--cpi-clr-wht-1);
+  font-weight: bolder;
+}
+body .content-wrap #selected-detail-order #status_order-info, body .content-wrap #selected-detail-order #job_number-info, body .content-wrap #selected-detail-order #new_job_number-info {
+  pointer-events: none;
+}
+body .content-wrap #selected-detail-order #job_number-info {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order .field-info {
+  display: grid;
+  gap: 0.2em;
+  margin: auto 0.5em;
+}
+body .content-wrap #selected-detail-order .field-info label {
+  font-size: smaller;
+}
+body .content-wrap #selected-detail-order .field-info span {
+  font-weight: bolder;
+}
+body .content-wrap #selected-detail-order .field-info .drawing_count-info {
+  text-align: center;
+}
+body .content-wrap #selected-detail-order #header-order-info {
+  padding: 1em;
+  grid-area: header;
+  display: flex;
+  gap: 0.5em;
+  border-bottom: 0.1em solid var(--cpi-clr-wht-1);
+  background: var(--cpi-clr-blu-2);
+}
+body .content-wrap #selected-detail-order #header-order-info abbr button {
+  height: 100%;
+}
+body .content-wrap #selected-detail-order #header-order-info .button-act {
+  overflow: hidden;
+  border-radius: 0.25em;
+  border: 0.2em solid var(--cpi-clr-wht-1);
+  display: grid;
+  margin-top: auto;
+}
+body .content-wrap #selected-detail-order #header-order-info .button-act button {
+  border: 0px solid transparent;
+  border-radius: 0px;
+}
+body .content-wrap #selected-detail-order #header-order-info .button-act #cancel-sales {
+  background: var(--cpi-clr-red-1);
+}
+body .content-wrap #selected-detail-order #header-order-info .button-act #open-fullscreen {
+  display: block;
+}
+body .content-wrap #selected-detail-order #header-order-info .button-act #close-fullscreen {
+  display: none;
+}
+body .content-wrap #selected-detail-order #header-order-info .button-act button {
+  font-size: var(--font-size-small);
+}
+body .content-wrap #selected-detail-order #wrap-drawing-sales {
+  grid-area: drawing;
+  position: relative;
+}
+body .content-wrap #selected-detail-order #wrap-drawing-sales .wrap-content-drawing {
+  position: relative;
+  overflow: auto;
+  height: 100%;
+  border-right: 0.1em solid var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #drawing-section-info img {
+  width: 100% !important;
+  position: absolute;
+}
+body .content-wrap #selected-detail-order #product-section-info {
+  grid-area: product;
+  display: grid;
+  border-bottom: 0.3em solid var(--cpi-clr-wht-1);
+  background: var(--cpi-clr-blk-2);
+  padding: 0px;
+}
+body .content-wrap #selected-detail-order #product-section-info button {
+  height: 100%;
+}
+body .content-wrap #selected-detail-order #product-section-info #product-header-box {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.5em 1em;
+  border-bottom: 0.1em solid var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #product-section-info #product-header-box #drawing_id-info, body .content-wrap #selected-detail-order #product-section-info #product-header-box #reprocess_id-info {
+  font-weight: bolder;
+  pointer-events: none;
+}
+body .content-wrap #selected-detail-order #product-section-info #product-header-box #drawing_id-info {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order #product-section-info #product-header-box #product_name-info {
+  pointer-events: none;
+  grid-column: span 4;
+  text-align: left;
+  padding: 0.2em 0.5em;
+  margin-right: auto;
+}
+body .content-wrap #selected-detail-order #product-section-info #product-header-box #delivery-order-section {
+  display: flex;
+  gap: 0px;
+  border-radius: 0.5em;
+  overflow: hidden;
+  margin: auto 0px;
+  border: 0.1em solid var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #product-section-info #product-header-box #delivery-order-section button {
+  border-radius: 0px;
+  border: 0.1em solid transparent;
+  min-width: 150px;
+}
+body .content-wrap #selected-detail-order #product-section-info #product-info-box {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+  padding: 0.5em 1em;
+  background: var(--cpi-clr-gry-1);
+}
+body .content-wrap #selected-detail-order #product-section-info.show-detail #product-info-box {
+  display: grid;
+}
+body .content-wrap #selected-detail-order #process-section-info {
+  grid-area: process;
+  min-width: 800px;
+  display: grid;
+  grid-template-rows: max-content 1fr;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title {
+  display: flex;
+  gap: 0.5em;
+  justify-content: space-between;
+  padding: 0.5em 1em;
+  border-bottom: 0.3em solid var(--cpi-clr-wht-1);
+  background: var(--cpi-clr-blu-2);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title label {
+  font-size: var(--font-size-large);
+  font-weight: bolder;
+  margin: auto 0px;
+  margin-right: auto;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title #process-add-section {
+  display: none;
+  gap: 0.5em;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title #process-add-section .add-processes-toggle {
+  background: var(--cpi-clr-org-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title #process-toggle-add {
+  background: var(--cpi-clr-blu-1);
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title #order-processes {
+  background: var(--cpi-clr-org-1);
+  filter: brightness(120%);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-title #print-processes {
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info .process-name-opt, body .content-wrap #selected-detail-order #process-section-info .select2 {
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info .process-target-opt {
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-no-data {
+  height: unset;
+  place-content: unset;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-no-data span {
+  margin-top: 8em;
+  margin-right: 11em;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section {
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail {
+  display: grid;
+  gap: 0.5em;
+  margin-bottom: auto;
+  overflow: auto;
+  max-height: 420px;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box {
+  display: grid;
+  grid-template-columns: 40px 40px 40px 40px 250px 100px 100px 100px 100px;
+  gap: 1em;
+  padding: 0.5em;
+  border-bottom: 0.1em solid var(--cpi-clr-wht-1);
+  background: var(--cpi-clr-wht-4);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .late-date {
+  color: var(--cpi-clr-red-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box:hover {
+  background: var(--cpi-clr-blu-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box:hover button {
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-process {
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .status-process {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .process-code-title {
+  display: block;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box button {
+  pointer-events: none;
+  background: transparent;
+  font-size: var(--font-size-normal);
+  color: var(--cpi-clr-blk-1);
+  text-align: left;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button {
+  display: none;
+  border-radius: 0.35em;
+  gap: 0px;
+  overflow: hidden;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button button {
+  border-radius: 0px;
+  vertical-align: middle;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button button i {
+  margin: auto;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button button:hover {
+  filter: brightness(120%);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button .delete-process, body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button .sort-process {
+  background: var(--cpi-clr-red-1);
+  color: var(--cpi-clr-wht-1);
+  pointer-events: unset;
+  text-align: center;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button .delete-process:hover, body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button .sort-process:hover {
+  box-shadow: var(--main-neon-wht-light);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button .sort-process {
+  background: var(--cpi-clr-gry-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .act-button .sort-process.lock {
+  filter: brightness(0.5);
+  cursor: not-allowed;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .open {
+  background: var(--cpi-clr-grn-1);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .ongoing {
+  background: var(--cpi-clr-grn-3);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .complete {
+  background: var(--cpi-clr-prp-1);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box .late {
+  background: var(--cpi-clr-red-2);
+  color: var();
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box.blocked {
+  background: var(--main-clr-blk-3) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box.exist.reprocess[data-block=true] {
+  background-color: var(--main-clr-blk-3) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-skipped=skipped] {
+  background: var(--cpi-clr-red-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-skipped=skipped] .late-date {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=complete] {
+  background: var(--clr-blk-glass-3) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=complete] .late-date {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=complete] .order-sort {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=complete] .process-code-text {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=complete] .process-name-text {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=late] {
+  background: var(--clr-blk-glass-3) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=late] .late-date {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=late] .order-sort {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=late] .process-code-text {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box[data-status=late] .process-name-text {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box.hidden {
+  color: transparent;
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  background-color: transparent;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box.head {
+  z-index: 2;
+  position: sticky;
+  top: 0;
+  background: var(--cpi-clr-blk-1);
+  padding: 0.5em 0px;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-lists-detail .process-box.head button {
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-box-add {
+  z-index: 1;
+  position: sticky;
+  bottom: 0px;
+  display: none;
+  width: 100%;
+  background: var(--cpi-clr-blu-1) !important;
+  color: var(--mtb-clr-wht-1);
+  padding: 1em;
+  font-size: var(--font-size-medium);
+  border: unset;
+  border-radius: 0px;
+  pointer-events: unset;
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-box-add:hover {
+  background: var(--cpi-clr-blu-2);
+  color: var(--mtb-clr-wht-1);
+}
+body .content-wrap #selected-detail-order #process-section-info #process-lists-section #process-box-add i {
+  margin-right: 0.5em;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process #process-lists-section #process-lists-detail {
+  max-height: 370px;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process #process-lists-title #process-add-section {
+  display: flex;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process #process-lists-title #process-toggle-add, body .content-wrap #selected-detail-order #process-section-info.open-process #process-lists-title #order-processes, body .content-wrap #selected-detail-order #process-section-info.open-process #process-lists-title #print-processes {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process #process-lists-title #add-processes {
+  min-width: 130px;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process #process-box-add {
+  display: block !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box {
+  grid-template-columns: 90px 40px 40px 40px 1fr 150px 150px 150px 100px !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box .act-button, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box .act-process {
+  display: flex !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box .process-code-title, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box .process-code-text {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box:not(.ongoing):not(.new):not(.button-set):not(.head) {
+  pointer-events: none;
+  filter: brightness(0.5);
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new {
+  background: var(--cpi-clr-blk-2) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new button {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.ongoing .select2, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new .select2 {
+  max-width: 200px;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.ongoing .process-name-opt, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.ongoing .select2, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new .process-name-opt, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new .select2 {
+  display: block;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.ongoing .process-target-opt, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new .process-target-opt {
+  display: block;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.ongoing .process-name-text, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new .process-name-text {
+  display: none;
+}
+body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.ongoing .process-target-text, body .content-wrap #selected-detail-order #process-section-info.open-process .process-box.new .process-target-text {
+  display: none;
+}
+body .content-wrap #selected-detail-order.full-detail #header-order-info {
+  display: flex;
+}
+body .content-wrap #selected-detail-order.full-detail #wrap-drawing-sales {
+  display: block;
+}
+body .content-wrap #selected-detail-order.full-detail #product-section-info #product-info-box {
+  display: grid;
+}
+body .content-wrap #selected-detail-order.full-detail #process-section-info {
+  display: grid;
+}
+body .content-wrap #selected-detail-order.without-desc #header-order-info {
+  display: flex;
+}
+body .content-wrap #selected-detail-order.without-desc #wrap-drawing-sales {
+  display: block;
+}
+body .content-wrap #selected-detail-order.without-desc #product-section-info #product-info-box {
+  display: none;
+}
+body .content-wrap #selected-detail-order.without-desc #process-section-info {
+  display: grid;
+}
+body .content-wrap #selected-detail-order.full-image {
+  grid-template-rows: max-content max-content 1fr;
+  grid-template-columns: 1fr;
+  grid-template-areas: "header" "product" "drawing";
+}
+body .content-wrap #selected-detail-order.full-image #header-order-info {
+  display: flex;
+}
+body .content-wrap #selected-detail-order.full-image #wrap-drawing-sales {
+  display: block;
+}
+body .content-wrap #selected-detail-order.full-image #product-section-info #product-info-box {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+body .content-wrap #selected-detail-order.full-image #process-section-info {
+  display: none;
+}
+body .content-wrap #selected-detail-order.full-process {
+  grid-template-rows: max-content max-content 1fr;
+  grid-template-columns: 1fr;
+  grid-template-areas: "header" "product" "process";
+}
+body .content-wrap #selected-detail-order.full-process #header-order-info {
+  display: flex;
+}
+body .content-wrap #selected-detail-order.full-process #wrap-drawing-sales {
+  display: none;
+}
+body .content-wrap #selected-detail-order.full-process #wrap-drawing-sales .row-zoom-floor {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order.full-process #product-section-info #product-info-box {
+  display: none;
+}
+body .content-wrap #selected-detail-order.full-process #process-section-info {
+  display: grid;
+}
+body .content-wrap #selected-detail-order:not(.open) #proceed-order {
+  display: none;
+}
+body .content-wrap #selected-detail-order:not(.production) #delivery-order-section {
+  display: none;
+}
+body .content-wrap #selected-detail-order:not(.production) #process-toggle-add {
+  display: none !important;
+}
+body .content-wrap #selected-detail-order.production #process-section-info #process-lists-no-data, body .content-wrap #selected-detail-order.delivery #process-section-info #process-lists-no-data, body .content-wrap #selected-detail-order.completed #process-section-info #process-lists-no-data {
+  display: none;
+}
+body .content-wrap #selected-detail-order.production #process-section-info #process-lists-title #process-toggle-add, body .content-wrap #selected-detail-order.production #process-section-info #process-lists-title #print-processes, body .content-wrap #selected-detail-order.delivery #process-section-info #process-lists-title #process-toggle-add, body .content-wrap #selected-detail-order.delivery #process-section-info #process-lists-title #print-processes, body .content-wrap #selected-detail-order.completed #process-section-info #process-lists-title #process-toggle-add, body .content-wrap #selected-detail-order.completed #process-section-info #process-lists-title #print-processes {
+  display: block;
+}
+body .content-wrap #selected-detail-order.production #process-section-info #process-lists-section, body .content-wrap #selected-detail-order.delivery #process-section-info #process-lists-section, body .content-wrap #selected-detail-order.completed #process-section-info #process-lists-section {
+  display: grid;
+  grid-template-rows: 1fr max-content;
+}
+body .content-wrap.show-table {
+  grid-template-rows: 1fr;
+}
+body .content-wrap.show-table #table-sales {
+  display: table;
+}
+body .content-wrap.show-table #order-lists-no-data {
+  display: none;
+}
+body .content-wrap.open-detail {
+  grid-template-rows: max-content 1fr;
+}
+body .content-wrap.open-detail #order-lists-no-data {
+  display: none;
+}
+body .content-wrap.open-detail #cancel-sales {
+  display: block;
+}
+body .content-wrap.open-detail #selected-detail-order {
+  display: grid;
+}
+body .content-wrap.open-detail .dataTables_wrapper {
+  max-height: 35vh !important;
+}
+body .content-wrap.open-detail .dataTables_wrapper .dataTables_scroll {
+  max-height: 25vh !important;
+}
+body .content-wrap.open-detail .dataTables_wrapper .dataTables_scroll .dataTables_scrollBody {
+  max-height: 20vh !important;
+}
+body .content-wrap.full-detail {
+  grid-template-rows: 1fr;
+}
+body .content-wrap.full-detail .table-container {
+  display: none;
+}
+body .content-wrap.full-detail #drawing-section-info img {
+  width: auto !important;
+}
+body .content-wrap.full-detail #header-order-info #open-fullscreen {
+  display: none !important;
+}
+body .content-wrap.full-detail #header-order-info #close-fullscreen {
+  display: block !important;
+}
+body .content-wrap.full-detail #process-section-info #process-lists-section #process-lists-detail {
+  max-height: 77vh !important;
+}
+body .data-status {
+  cursor: pointer;
+}
+body .data-status.selected {
+  border: 2px solid blue;
+}
+body .data-status.frozen {
+  background-color: black;
+  color: white;
+  pointer-events: none;
+}
+
+#doModal .form-input span {
+  font-size: var(--font-size-normal) !important;
+}
+#doModal .form-input .select2-selection--single {
+  background: transparent !important;
+  border: 0px solid transparent !important;
+}
+#doModal .form-input .select2-selection--single .select2-selection__rendered {
+  color: var(--cpi-clr-wht-1);
+}
+#doModal #modal-add-order #sales-update-info {
+  display: grid !important;
+  grid-template-areas: "title" "header" "no-data";
+  padding: 0px;
+}
+#doModal #modal-add-order #sales-update-info #title-job-number-section {
+  grid-area: title;
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.2em solid var(--mtb-clr-wht-1);
+}
+#doModal #modal-add-order #sales-update-info #title-job-number-section #title-new-order {
+  font-size: var(--font-size-large);
+  padding-bottom: unset;
+  border-bottom: unset;
+  margin: auto 0px;
+  margin-right: auto;
+}
+#doModal #modal-add-order #sales-update-info #title-job-number-section #job-number-order {
+  pointer-events: none;
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-large);
+}
+#doModal #modal-add-order #sales-update-info #header-info-order {
+  grid-area: header;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(4, 1fr);
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section {
+  grid-area: drawing-lists;
+  display: none;
+  gap: 1em 0.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.1em solid var(--cpi-clr-wht-1);
+  padding-top: 0.5em;
+  border-top: 0.1em solid var(--cpi-clr-wht-1);
+  grid-template-columns: max-content 1fr;
+  grid-template-areas: "label delete" "lists lists";
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section label {
+  grid-area: label;
+  font-size: var(--font-size-large);
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section #drawing-lists {
+  grid-area: lists;
+  display: grid;
+  gap: 0.5em;
+  grid-template-columns: repeat(auto-fit, minmax(140px, max-content));
+  overflow: auto;
+  max-height: 100px;
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section #drawing-lists .active {
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section #delete-drawing {
+  filter: brightness(70%);
+  pointer-events: none;
+  grid-area: delete;
+  width: -moz-max-content;
+  width: max-content;
+  background: var(--cpi-clr-red-1);
+  color: var(--cpi-clr-wht-1);
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section #delete-drawing:hover {
+  box-shadow: var(--main-neon-wht-medium);
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-section #delete-drawing.open {
+  filter: brightness(100%);
+  pointer-events: unset;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section {
+  grid-area: drawing-detail;
+  display: none;
+  grid-template-columns: 1fr 30%;
+  gap: 1em;
+  overflow: auto;
+  max-height: 500px;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section .wrap-content-drawing {
+  overflow: auto !important;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section #drawing-preview {
+  position: relative;
+  min-height: 60vh;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section #drawing-preview img {
+  position: absolute;
+  width: 100% !important;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section #drawing-detail-infos {
+  display: grid;
+  gap: 1em;
+  margin-bottom: auto;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section #drawing-detail-infos .sales-special-treatment-section.lock {
+  pointer-events: none;
+  filter: brightness(70%);
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section #drawing-detail-infos .treatment-opt-section {
+  display: flex;
+  gap: 0.5em;
+}
+#doModal #modal-add-order #sales-update-info #drawing-detail-section #drawing-detail-infos .treatment-opt-section button.active {
+  background: var(--cpi-clr-blu-1);
+}
+#doModal #modal-add-order #sales-update-info #sales-id-form-group {
+  display: none !important;
+}
+#doModal #modal-add-order #sales-update-info #drawing-lists-no-data {
+  grid-area: no-data;
+}
+#doModal #modal-add-order.uploaded #sales-update-info {
+  display: grid !important;
+  grid-template-areas: "title" "header" "drawing-lists" "drawing-detail";
+}
+#doModal #modal-add-order.uploaded #sales-update-info #drawing-lists-no-data {
+  display: none !important;
+}
+#doModal #modal-add-order.uploaded #sales-update-info #drawing-detail-section, #doModal #modal-add-order.uploaded #sales-update-info #drawing-lists-section {
+  display: grid;
+}
+#doModal #modal-update-order #order-update-info {
+  display: grid !important;
+  grid-template-areas: "title" "header";
+  padding: 0px;
+}
+#doModal #modal-update-order #order-update-info #title-update-order-section {
+  grid-area: title;
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.2em solid var(--mtb-clr-wht-1);
+}
+#doModal #modal-update-order #order-update-info #title-update-order-section #title-update-order {
+  font-size: var(--font-size-large);
+  padding-bottom: unset;
+  border-bottom: unset;
+  margin: auto 0px;
+  margin-right: auto;
+}
+#doModal #modal-update-order #order-update-info #title-update-order-section #job-number-order-update {
+  pointer-events: none;
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-large);
+}
+#doModal #modal-update-order #order-update-info #header-update-order {
+  grid-area: header;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(2, 1fr);
+}
+#doModal #modal-update-product #product-update-info {
+  display: grid !important;
+  grid-template-areas: "title" "header" "product" "img";
+  padding: 0px;
+}
+#doModal #modal-update-product #product-update-info #status_order-info {
+  font-size: var(--font-size-medium);
+  border: 0.1em solid var(--cpi-clr-wht-1);
+  font-weight: bolder;
+  pointer-events: none;
+}
+#doModal #modal-update-product #product-update-info #title-update-product-section {
+  grid-area: title;
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.2em solid var(--mtb-clr-wht-1);
+}
+#doModal #modal-update-product #product-update-info #title-update-product-section #title-update-product {
+  font-size: var(--font-size-large);
+  padding-bottom: unset;
+  border-bottom: unset;
+  margin: auto 0px;
+  margin-right: auto;
+}
+#doModal #modal-update-product #product-update-info #title-update-product-section #job-number-order-product, #doModal #modal-update-product #product-update-info #title-update-product-section #drawing-id-order-product {
+  pointer-events: none;
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-large);
+}
+#doModal #modal-update-product #product-update-info #header-update-order-product {
+  grid-area: header;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(6, auto);
+  padding-bottom: 0.5em;
+  border-bottom: 0.1em solid var(--mtb-clr-wht-1);
+}
+#doModal #modal-update-product #product-update-info #header-update-order-product #customer_name-info {
+  grid-column: 1/-1;
+  background: transparent;
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-xlarge);
+  font-weight: bolder;
+  pointer-events: none;
+  padding: 0px;
+  padding-left: 0.5em;
+  text-align: left;
+  font-weight: bolder;
+}
+#doModal #modal-update-product #product-update-info #header-update-order-product .field-info {
+  display: grid;
+  gap: 0.2em;
+  margin: auto 0.5em;
+}
+#doModal #modal-update-product #product-update-info #header-update-order-product .field-info label {
+  font-size: smaller;
+}
+#doModal #modal-update-product #product-update-info #header-update-order-product .field-info span {
+  font-weight: bolder;
+  font-size: var(--font-size-normal);
+}
+#doModal #modal-update-product #product-update-info #header-update-order-product .field-info .drawing_count-info {
+  text-align: center;
+}
+#doModal #modal-update-product #product-update-info #product-update-order {
+  grid-area: product;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(4, 1fr);
+}
+#doModal #modal-update-product #product-update-info #product-update-order #product-update-img-choose {
+  width: calc(100% - 2em);
+}
+#doModal #modal-update-product #product-update-info #product-update-order .product-name-section {
+  grid-column: 1/4;
+}
+#doModal #modal-update-product #product-update-info #product-update-order #product-update-img-choose {
+  grid-column: 1/-1;
+}
+#doModal #modal-update-product #product-update-info #product-update-order #treatment-opt-box-update {
+  grid-column: span 2;
+}
+#doModal #modal-update-product #product-update-info #product-update-order #treatment-opt-box-update .treatment-opt-section-update {
+  display: flex;
+  gap: 0.5em;
+}
+#doModal #modal-update-product #product-update-info #product-update-order #treatment-opt-box-update .treatment-opt-section-update button.active {
+  background: var(--cpi-clr-blu-1);
+}
+#doModal #modal-update-product #product-update-info #product-update-order #update-special-treatment-section.lock {
+  pointer-events: none;
+  filter: brightness(70%);
+}
+#doModal #modal-update-product #product-update-info #product-update-order #update-reprocess-no-section.lock {
+  pointer-events: none;
+  filter: brightness(70%);
+}
+#doModal #modal-update-product #product-update-info #product-update-img {
+  grid-area: img;
+  position: relative;
+  overflow: auto;
+  min-height: 40vh;
+}
+#doModal #modal-update-product #product-update-info #product-update-img img {
+  position: absolute;
+  width: 100%;
+}
+#doModal #modal-print-label-process.print-basket #job-number-label-process, #doModal #modal-print-label-process.print-basket #header-print-label-process {
+  display: none !important;
+}
+#doModal #modal-print-label-process.print-basket #clear-basket-lists {
+  display: block;
+}
+#doModal #modal-print-label-process {
+  width: 85%;
+}
+#doModal #modal-print-label-process #clear-basket-lists {
+  display: none;
+}
+#doModal #modal-print-label-process #label-process-info {
+  display: grid !important;
+  grid-template-areas: "title" "header" "remark" "drawings";
+  padding: 0px;
+}
+#doModal #modal-print-label-process #label-process-info #title-print-label-process {
+  grid-area: title;
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.2em solid var(--mtb-clr-wht-1);
+}
+#doModal #modal-print-label-process #label-process-info #title-print-label-process #title-print-label-process {
+  font-size: var(--font-size-large);
+  padding-bottom: unset;
+  border-bottom: unset;
+  margin: auto 0px;
+  margin-right: auto;
+}
+#doModal #modal-print-label-process #label-process-info #title-print-label-process #job-number-label-process {
+  pointer-events: none;
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-large);
+}
+#doModal #modal-print-label-process #label-process-info #header-print-label-process {
+  grid-area: header;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(6, auto);
+  padding-bottom: 0.5em;
+  border-bottom: 0.1em solid var(--mtb-clr-wht-1);
+}
+#doModal #modal-print-label-process #label-process-info #header-print-label-process #customer_name-info {
+  grid-column: 1/-1;
+  background: transparent;
+  color: var(--cpi-clr-wht-1);
+  font-size: var(--font-size-xlarge);
+  font-weight: bolder;
+  pointer-events: none;
+  padding: 0px;
+  padding-left: 0.5em;
+  text-align: left;
+  font-weight: bolder;
+}
+#doModal #modal-print-label-process #label-process-info #header-print-label-process .field-info {
+  display: grid;
+  gap: 0.2em;
+  margin: auto 0.5em;
+}
+#doModal #modal-print-label-process #label-process-info #header-print-label-process .field-info label {
+  font-size: smaller;
+}
+#doModal #modal-print-label-process #label-process-info #header-print-label-process .field-info span {
+  font-weight: bolder;
+  font-size: var(--font-size-normal);
+}
+#doModal #modal-print-label-process #label-process-info #header-print-label-process .field-info .drawing_count-info {
+  text-align: center;
+}
+#doModal #modal-print-label-process #label-process-info #remark-print-label-process {
+  grid-area: remark;
+  font-size: var(--font-size-normal);
+  margin-bottom: -0.5em;
+}
+#doModal #modal-print-label-process #label-process-info #content-print-label-process {
+  grid-area: drawings;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(1, auto);
+  overflow: auto;
+  max-height: 70vh;
+}
+#doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing {
+  padding: 0.5em 1em;
+  border-radius: 0.5em;
+  background: var(--cpi-clr-gry-1);
+  color: var(--cpi-clr-blu-1);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: max-content 110px 1fr max-content;
+  gap: 2em;
+  min-height: 60px;
+  align-items: center;
+}
+#doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing:hover {
+  box-shadow: var(--main-neon-wht-medium);
+}
+#doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing span {
+  font-size: var(--font-size-medium);
+  font-weight: bold;
+}
+#doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing span[data-col=reprocess_id] {
+  font-size: 20px;
+}
+#doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing.selected, #doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing:hover {
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+}
+#doModal #modal-print-preview.show {
+  display: grid !important;
+}
+#doModal #modal-print-preview {
+  overflow: hidden !important;
+}
+#doModal #modal-print-preview #pdf-style-drawing, #doModal #modal-print-preview #pdf-barcode, #doModal #modal-print-preview .pdf-rotate-drawing, #doModal #modal-print-preview #rotation-drawing, #doModal #modal-print-preview #process-info {
+  border-radius: 0.25em;
+  border: 2px solid var(--main-clr-wht-1);
+  overflow: hidden;
+  display: flex;
+}
+#doModal #modal-print-preview #pdf-style-drawing .button-set, #doModal #modal-print-preview #pdf-barcode .button-set, #doModal #modal-print-preview .pdf-rotate-drawing .button-set, #doModal #modal-print-preview #rotation-drawing .button-set, #doModal #modal-print-preview #process-info .button-set {
+  border-radius: 0 !important;
+  border: 0 !important;
+  font-size: var(--font-size-medium) !important;
+  display: block;
+}
+#doModal #modal-print-preview #pdf-style-drawing .button-set:hover, #doModal #modal-print-preview #pdf-barcode .button-set:hover, #doModal #modal-print-preview .pdf-rotate-drawing .button-set:hover, #doModal #modal-print-preview #rotation-drawing .button-set:hover, #doModal #modal-print-preview #process-info .button-set:hover {
+  background: var(--cpi-clr-org-1) !important;
+  color: var(--cpi-clr-wht-1) !important;
+}
+#doModal #modal-print-preview #pdf-style-drawing .active, #doModal #modal-print-preview #pdf-barcode .active, #doModal #modal-print-preview .pdf-rotate-drawing .active, #doModal #modal-print-preview #rotation-drawing .active, #doModal #modal-print-preview #process-info .active {
+  background: var(--cpi-clr-org-1) !important;
+  font-weight: bold;
+}
+#doModal #modal-print-preview #pdf-style-drawing .button-set:nth-child(1), #doModal #modal-print-preview #pdf-barcode .button-set:nth-child(1), #doModal #modal-print-preview .pdf-rotate-drawing .button-set:nth-child(1), #doModal #modal-print-preview #rotation-drawing .button-set:nth-child(1), #doModal #modal-print-preview #process-info .button-set:nth-child(1) {
+  border-right: 2px solid var(--cpi-clr-wht-1) !important;
+}
+#doModal #modal-print-preview .header-print-preview {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  grid-template-rows: max-content max-content;
+  grid-template-areas: "title title" "btnAct btnPrint";
+  align-items: center;
+  background: var(--cpi-clr-blk-2);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+#doModal #modal-print-preview .header-print-preview #header-text {
+  grid-area: title;
+  font-size: var(--font-size-x2large);
+  display: grid;
+  border-bottom: 1px solid white;
+  padding: 1rem;
+  color: var(--cpi-clr-wht-1) !important;
+}
+#doModal #modal-print-preview .header-print-preview #print-drawing-btn {
+  grid-area: btnPrint;
+}
+#doModal #modal-print-preview .header-print-preview #wrap-box-btn {
+  grid-area: btnAct;
+  display: flex;
+  gap: 1rem;
+  padding-top: 0 !important;
+  align-items: center;
+  margin: 1rem;
+}
+#doModal #modal-print-preview .header-print-preview .button-set {
+  font-weight: bold;
+  font-size: var(--font-size-medium);
+}
+#doModal #modal-print-preview .header-print-preview span {
+  font-size: var(--font-size-large);
+  color: white;
+  font-weight: bold;
+}
+#doModal #modal-print-preview .header-print-preview .btn-print {
+  color: white;
+  font-weight: bold;
+  font-size: var(--font-size-medium);
+  border-radius: 0;
+  background: var(--cpi-clr-blu-1);
+  height: 100%;
+  font-weight: bold;
+}
+#doModal #modal-print-preview .modal-content {
+  gap: 0 !important;
+}
+#doModal #modal-print-preview .modal-content table td, #doModal #modal-print-preview .modal-content table th {
+  background: white !important;
+}
+#doModal #modal-print-preview .modal-content .pdf-rotate-drawing {
+  border-color: var(--cpi-clr-blk-1);
+}
+#doModal #modal-print-preview .modal-content .pdf-rotate-drawing .button-set {
+  background: transparent;
+  border-color: var(--cpi-clr-blk-1) !important;
+}
+#doModal #modal-print-preview .modal-content #preview-print-content {
+  background: var(--cpi-clr-blk-3);
+  padding: 1rem;
+}
+#doModal #modal-print-preview .modal-content .wrap-drawing-content {
+  border-top: 2px solid black;
+  padding: 0.5rem;
+}
+#doModal #modal-print-preview .modal-content .wrap-drawing-content .header-box-info table td, #doModal #modal-print-preview .modal-content .wrap-drawing-content .header-box-info table th {
+  font-size: 10px !important;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing {
+  display: flex;
+  width: 200px;
+  border: 2px solid var(--cpi-clr-blk-1);
+  border-radius: 3px;
+  margin-left: 0.5rem;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing button {
+  font-size: var(--font-size-normal) !important;
+  background: transparent;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing .desc-selected {
+  width: 100%;
+  background: var(--cpi-clr-blk-2) !important;
+  color: var(--cpi-clr-wht-1) !important;
+  border-radius: 0 !important;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing .checked-button {
+  border-radius: 0;
+  border-right: 2px solid var(--cpi-clr-blk-1);
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing .checked-button i {
+  color: white !important;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing:hover .checked-button i {
+  color: black !important;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing .checked-button.active {
+  background: var(--cpi-clr-org-1) !important;
+}
+#doModal #modal-print-preview .modal-content .wrap-selected-drawing .checked-button.active i {
+  color: white !important;
+}
+
+#report-print-section, #report-print-temp, #print-pdf-process {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  z-index: -999;
+  height: 100%;
+  display: none;
+  background: white;
+}
+
+#report-print-section span, #report-print-section td, #report-print-section label, #report-print-section p, #report-print-temp span, #report-print-temp td, #report-print-temp label, #report-print-temp p, #print-pdf-process span, #print-pdf-process td, #print-pdf-process label, #print-pdf-process p, #preview-print-content span, #preview-print-content td, #preview-print-content label, #preview-print-content p {
+  color: black !important;
+}
+#report-print-section .report-print h3, #report-print-temp .report-print h3, #print-pdf-process .report-print h3, #preview-print-content .report-print h3 {
+  margin: 0;
+  padding: 0;
+}
+#report-print-section .report-print .header-box-info table td, #report-print-section .report-print .header-box-info table th, #report-print-section .report-print .header-box-info table span, #report-print-temp .report-print .header-box-info table td, #report-print-temp .report-print .header-box-info table th, #report-print-temp .report-print .header-box-info table span, #print-pdf-process .report-print .header-box-info table td, #print-pdf-process .report-print .header-box-info table th, #print-pdf-process .report-print .header-box-info table span, #preview-print-content .report-print .header-box-info table td, #preview-print-content .report-print .header-box-info table th, #preview-print-content .report-print .header-box-info table span {
+  font-size: 10px !important;
+}
+#report-print-section .report-print td, #report-print-section .report-print th, #report-print-section .report-print p, #report-print-section .report-print label, #report-print-temp .report-print td, #report-print-temp .report-print th, #report-print-temp .report-print p, #report-print-temp .report-print label, #print-pdf-process .report-print td, #print-pdf-process .report-print th, #print-pdf-process .report-print p, #print-pdf-process .report-print label, #preview-print-content .report-print td, #preview-print-content .report-print th, #preview-print-content .report-print p, #preview-print-content .report-print label {
+  font-size: 12px !important;
+  color: black !important;
+}
+#report-print-section .report-print table, #report-print-temp .report-print table, #print-pdf-process .report-print table, #preview-print-content .report-print table {
+  border-collapse: collapse;
+  width: 100% !important;
+}
+#report-print-section .report-print table td, #report-print-temp .report-print table td, #print-pdf-process .report-print table td, #preview-print-content .report-print table td {
+  background: white !important;
+}
+#report-print-section .report-print table td, #report-print-section .report-print table th, #report-print-temp .report-print table td, #report-print-temp .report-print table th, #print-pdf-process .report-print table td, #print-pdf-process .report-print table th, #preview-print-content .report-print table td, #preview-print-content .report-print table th {
+  color: black !important;
+  background: white !important;
+  border: 0.5px solid black;
+  padding: 1px;
+  background: transparent !important;
+}
+#report-print-section .report-print table td:hover, #report-print-section .report-print table th:hover, #report-print-temp .report-print table td:hover, #report-print-temp .report-print table th:hover, #print-pdf-process .report-print table td:hover, #print-pdf-process .report-print table th:hover, #preview-print-content .report-print table td:hover, #preview-print-content .report-print table th:hover {
+  background: transparent;
+}
+#report-print-section .report-print table tr:hover td, #report-print-temp .report-print table tr:hover td, #print-pdf-process .report-print table tr:hover td, #preview-print-content .report-print table tr:hover td {
+  background: white !important;
+}
+
+body.white-theme .content-wrap #filter-sales-section #period-sales-section .form-input {
+  background: var(--cpi-clr-wht-2) !important;
+  border: 0 !important;
+  border-right: 0.2em solid var(--clr-wht-light-grey) !important;
+}
+body.white-theme .content-wrap #filter-sales-section #period-sales-section .form-input span, body.white-theme .content-wrap #filter-sales-section #period-sales-section .form-input input, body.white-theme .content-wrap #filter-sales-section #period-sales-section .form-input label {
+  color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme .content-wrap #filter-sales-section #period-sales-section .form-input input {
+  border: 0 !important;
+  color-scheme: unset !important;
+}
+body.white-theme .content-wrap #selected-detail-order {
+  background: var(--clr-wht-light-grey) !important;
+}
+body.white-theme .content-wrap #table-sales-crud #status-opt-section .status-opt-order:hover {
+  background: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme .content-wrap #selected-detail-order .field-info span {
+  color: var(--cpi-clr-wht-1) !important;
+}
+body.white-theme #doModal #modal-add-order button {
+  border-color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-add-order #drawing-lists-section, body.white-theme #doModal #modal-add-order #title-job-number-section {
+  border-color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-add-order .wrap-content-drawing {
+  border: 3px solid var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-update-product #title-update-product-section, body.white-theme #doModal #modal-update-product #header-update-order-product {
+  border-color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-update-product #header-update-order-product button, body.white-theme #doModal #modal-update-product #header-update-order-product label, body.white-theme #doModal #modal-update-product #header-update-order-product span {
+  color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-update-product #product-update-img {
+  border: 3px solid var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-print-label-process #label-process-info #title-print-label-process {
+  border-color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-print-label-process #label-process-info #header-print-label-process button, body.white-theme #doModal #modal-print-label-process #label-process-info #header-print-label-process label, body.white-theme #doModal #modal-print-label-process #label-process-info #header-print-label-process span {
+  color: var(--cpi-clr-blk-1) !important;
+}
+body.white-theme #doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing {
+  background: var(--clr-wht-light-grey);
+}
+body.white-theme #doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing:hover {
+  background: var(--cpi-clr-blu-1) !important;
+  color: var(--cpi-clr-wht-1) !important;
+}
+body.white-theme #doModal #modal-print-label-process #label-process-info #content-print-label-process .box-label-drawing.selected {
+  background: var(--cpi-clr-blu-1) !important;
+  color: var(--cpi-clr-wht-1) !important;
+}
+body.white-theme .process-box.blocked {
+  background: var(--main-clr-blk-3) !important;
+}
+body.white-theme .process-box.exist[data-block=true] {
+  background-color: var(--main-clr-blk-3) !important;
+}
+body.white-theme .process-box.exist[data-block=false] {
+  background-color: var(--cpi-clr-wht-1) !important;
+}
+
+#table-sales_wrapper thead th {
+  background: var(--cpi-clr-blu-2) !important;
+}
+#table-sales_wrapper tbody tr td {
+  background: var(--main-clr-wht-1);
+  color: var(--main-clr-blk-1);
+  padding-bottom: 10px !important;
+  padding-top: 10px !important;
+}/*# sourceMappingURL=sales_lists.css.map */

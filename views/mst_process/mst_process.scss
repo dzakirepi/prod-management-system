@@ -1,0 +1,99 @@
+body{
+  .content-wrap{
+    display: grid;
+    grid-template-rows: max-content;
+    gap: 2em;
+
+    .layout-process.active{
+      background: var(--cpi-clr-org-1);
+    }
+    
+    #process-layout-section{
+      #table-process-section{
+        display: block;
+        max-height: 90vh;
+      } 
+      #grid-process{
+        display: none;
+        padding: 1em;
+        .process-box{
+          display: grid;
+          padding: 1em 1.5em;
+          background: var(--cpi-clr-blu-1);
+          border-radius: 1em;
+          gap: .5em;
+          &:hover{
+            background: var(--cpi-clr-org-1);
+          }
+          span{
+            text-align: left;
+            margin-bottom: auto;
+            font-weight: bolder;
+            font-size: var(--font-size-medium);
+            display: flex;
+            gap: .5em;
+          }
+          span:first-child{
+            font-size: var(--font-size-large);
+            margin-top: auto;
+            font-weight: unset;
+          }
+        }
+      } 
+    }
+    #process-layout-section.grid{
+      #table-process-section{
+        display: none;
+      } 
+      #grid-process{
+        display: grid;
+        gap: 1em;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        overflow: auto;
+        max-height: 90vh;
+      } 
+    }
+    
+    .table-container{
+      width: 100%;
+      padding-top: 0px;
+      .head-process_id, .col-process_id{
+        min-width: 30px !important;
+        text-align: center;
+      }
+      .head-process_name, .col-process_name, .head-process_alias, .col-process_alias{
+        min-width: 500px;
+        text-align: left;
+      }
+      .dataTables_wrapper{
+        .dataTables_scrollBody{
+          overflow: auto;
+        }
+      }
+    }
+  }
+}
+
+body.white-theme{
+  .content-wrap{
+
+  }
+}
+
+@media screen and (max-device-width: 1500px) {
+  body{
+    #doContent{
+      .content-wrap{
+        height: calc(100vh - 15em) !important;
+      }
+    }
+  }
+}
+
+body.white-mode{
+  .zoomContent{
+    span{
+      color: var(--cpi-clr-wht-1) !important;
+    }
+  }
+}

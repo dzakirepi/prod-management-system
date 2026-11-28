@@ -1,0 +1,147 @@
+.content-wrap {
+  display: grid;
+  gap: 1em;
+  grid-template-rows: max-content max-content max-content max-content;
+}
+.content-wrap table {
+  border-collapse: collapse !important;
+}
+.content-wrap #filter-sales-report {
+  display: flex;
+  gap: 0.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.1em solid var(--cpi-clr-wht-1);
+  padding: 1em 2em;
+}
+.content-wrap #filter-sales-report #filter-sales-title {
+  margin: auto 0px;
+  font-size: var(--font-size-large);
+}
+.content-wrap #filter-sales-report .wrap-btn-print {
+  border-left: 3px solid var(--cpi-clr-wht-1);
+  padding-left: 0.5rem;
+  display: grid;
+}
+.content-wrap #filter-sales-report .wrap-btn-print #print-sales-report {
+  background: var(--cpi-clr-blu-1);
+  font-weight: bold;
+}
+.content-wrap #sales-report-table-container {
+  width: auto;
+  overflow: auto;
+  height: 65em;
+}
+.content-wrap #sales-report-table-container #sales-report-table thead th[data-col=title] {
+  min-width: 100px;
+  text-align: left;
+}
+.content-wrap #sales-report-table-container #sales-report-table thead th[data-col=title-key] {
+  min-width: 50px;
+  text-align: center;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody td[data-col=title] {
+  min-width: 100px;
+  text-align: left;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody td[data-col=title-key] {
+  min-width: 50px;
+  text-align: center;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody td {
+  border: 0.05em solid var(--cpi-clr-wht-1) !important;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody tr.even {
+  filter: contrast(70%) !important;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody td[data-col=title-key], .content-wrap #sales-report-table-container #sales-report-table tbody td[data-col=title] {
+  border-bottom: 0.4em solid var(--cpi-clr-wht-1) !important;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody .total-order-category.qty, .content-wrap #sales-report-table-container #sales-report-table tbody .col-value[data-col=qty] {
+  border-bottom: 0.4em solid var(--cpi-clr-wht-1) !important;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody tr td.filled {
+  font-weight: bolder;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody tr td:hover {
+  background: var(--cpi-clr-blu-1) !important;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody tr .col-value {
+  text-align: center;
+  min-width: 100px;
+}
+.content-wrap #sales-report-table-container #sales-report-table tbody tr .total-order-category {
+  min-width: 70px;
+}
+
+body.white-theme .content-wrap #sales-report-table-container #sales-report-table tbody td, body.white-theme .content-wrap #sales-report-table-container #sales-report-table tbody th, body.white-theme .content-wrap #sales-report-table-container #sales-report-table thead td, body.white-theme .content-wrap #sales-report-table-container #sales-report-table thead th {
+  border: 1px solid var(--cpi-clr-blk-3) !important;
+}
+body.white-theme .content-wrap #sales-report-table-container #sales-report-table tbody .total-order-category.qty, body.white-theme .content-wrap #sales-report-table-container #sales-report-table tbody .col-value[data-col=qty], body.white-theme .content-wrap #sales-report-table-container #sales-report-table thead .total-order-category.qty, body.white-theme .content-wrap #sales-report-table-container #sales-report-table thead .col-value[data-col=qty] {
+  border-bottom: 1px solid var(--cpi-clr-blk-3) !important;
+}
+
+#doModal #modal-filter-process {
+  width: 24% !important;
+}
+#doModal #modal-filter-process .modal-content {
+  display: grid;
+  gap: 0.5em;
+}
+#doModal #modal-filter-process .modal-content #filter-process-info {
+  display: flex;
+  padding-bottom: 0.5em;
+  border-bottom: 0.2em solid var(--doit-clr-blk-1);
+}
+#doModal #modal-filter-process .modal-content #filter-process-info span {
+  margin: auto 0px;
+  margin-right: auto;
+  font-size: var(--font-size-large);
+}
+#doModal #modal-filter-process .modal-content #filter-process-info input {
+  width: 200px;
+  padding: 0.5em 1em;
+  background: var(--doit-clr-wht-3);
+  color: var(--doit-clr-wht-1) !important;
+  border-radius: 0.5em;
+}
+#doModal #modal-filter-process .modal-content #filter-process-info input::-moz-placeholder {
+  color: var(--doit-clr-wht-2) !important;
+}
+#doModal #modal-filter-process .modal-content #filter-process-info input::placeholder {
+  color: var(--doit-clr-wht-2) !important;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  overflow: auto;
+  max-height: 60vh;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists button.active {
+  background: var(--doit-clr-blu-3);
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists button {
+  display: flex;
+  gap: 0.5em;
+  flex: 1 1 auto;
+  padding: 0.5em 1em;
+  border-radius: 0.5em;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists button span, #doModal #modal-filter-process .modal-content #filter-process-lists button b {
+  color: var(--doit-clr-wht-1) !important;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists button span {
+  margin: auto 0px;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists button b {
+  font-size: large;
+  font-weight: bolder;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists-no-data {
+  display: none;
+  height: 300px;
+}
+#doModal #modal-filter-process .modal-content #filter-process-lists-no-data span {
+  color: var(--doit-clr-wht-1) !important;
+  margin-left: -15%;
+}/*# sourceMappingURL=process_agg.css.map */

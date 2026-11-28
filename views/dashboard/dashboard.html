@@ -1,0 +1,256 @@
+<section class="content-wrap">
+  <!-- ACTIVITY STATUS COUNT AND FILER --ir -->
+  <div id="filter-sales-section">
+    <div id="period-sales-section" class="select2-100">
+      <div class="form-input basic-flex" id="start-date-filter">
+        <label>Start Date : </label>
+        <input type="date" id="start-date-sales">
+      </div>
+      <div class="form-input basic-flex" id="end-date-filter">
+        <label>End Date : </label>
+        <input type="date" id="end-date-sales">
+      </div>
+      <div class="form-input basic-flex" id="process-filter">
+        <label>Process : </label>
+        <input type="input" id="process-filter-sales" placeholder="Type 01, 05, 01-25, etc">
+      </div>
+      <div class="form-input basic-flex" id="job-number-filter">
+        <label>Job / Drawing Number : </label>
+        <input type="input" id="job-number-filter-sales" placeholder="Type Job / Drawing Number">
+      </div>
+      <div class="form-input basic-flex" id="customer-filter">
+        <label>Customer : </label>
+        <select id="customer-filter-sales"></select>
+      </div>
+      <div id="opts-button-dashboard">
+        <button class="button-set layout-sales active" id="layout-sales-grid" value="grid"><i class="fas fa-th"></i></button>
+        <button class="button-set layout-sales" id="layout-sales-table" value="table"><i class="fas fa-table"></i></button>
+        <button class="button-set" id="set-period-order"><i class="fa fa-search"></i> Filter</button>
+        <button class="button-set" id="print-work-order"><i class="fa fa-barcode"></i> Print</button>
+        <button class="button-set" id="toggle-counter"><i class="fas fa-clipboard-check"></i> Scan Label</button>
+      </div>
+    </div>
+  </div>
+  <div id="process-counter-status">
+    <span id="process-counter-value"></span>
+    <img src="../../assets/svgs/check-list13.svg" alt="">
+    <span id="process-counter-period"></span>
+    <div id="process-counter-activity">
+      <div class="counter-status-section"><button data-value="ongoing" class="active counter-status-box button-set ongoing">On Process</button><b id="activity-counter-ongoing">0</b><span> more to go.</span></div>
+      <div class="counter-status-section"><button data-value="complete" class="not-active counter-status-box button-set complete">Selesai</button><b id="activity-counter-complete">0</b><span> are completed.</span></div>
+    </div>
+  </div>
+  <div id="order-counter-status">
+    <span id="order-counter-value"></span>
+    <span id="order-counter-period">Total Product Order</span>
+    <div id="order-counter-activity">
+      <div class="counter-status-section"><button data-value="open" class="counter-status-order-box button-set open"><b id="activity-counter-open">0</b><span> new product order.</span></button></div>
+      <div class="counter-status-section"><button data-value="production" class="counter-status-order-box button-set production"><b id="activity-counter-production">0</b><span> are in production.</span></button></div>
+      <div class="counter-status-section"><button data-value="delivery" class="counter-status-order-box button-set delivery"><b id="activity-counter-delivery">0</b><span> are ready to deliver.</span></button></div>
+    </div>
+  </div>
+  <div id="scan-process-section">
+    <img src="../../assets/svgs/check-list11.svg" alt="">
+    <span id="no-process-detected">Type or scan label process.</span>
+    <div id="process-scan-input">
+      <input type="text" id="scan-process">
+    </div>
+  </div>
+
+  <!-- TABLE SALES --ir -->
+  <section id="list-sales-section">
+    <div id="table-sales-section" class="table-container">
+      <table style="width: 100% !important;" id="table-process-order-dashboard">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="grid-sales-section">
+      <div id="filter-grid-lists">
+        
+      </div>
+      <div id="grid-sales-lists">
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS NO DATA --ir -->
+  <section class="zoomContent section-no-data" id="process-detail-no-data">
+    <span>Set filter to show data lists.</span>
+  </section>
+
+  <!-- PROCESS DETAIL ORDER --ir -->
+  <section class="full-process" id="selected-detail-process">
+    <div id="header-order-dashboard">
+      <div class="button-act">
+        <abbr title="Close Detail"><button class="button-set" id="cancel-sales" onclick="viewDetailProcess(this, 'close')"><i class="fa fa-times"></i></button></abbr>
+        <button class="button-set" id="open-fullscreen" onclick="fullSectionDetailDashboard('full')"><i class="fas fa-expand"></i></button>
+        <button class="button-set" id="close-fullscreen" onclick="fullSectionDetailDashboard('minimize')"><i class="fas fa-compress"></i></button>
+      </div>
+      <abbr title="Show / Hide Detail Product"><button value="full-process" class="button-set" id="show-product-detail-dashboard"><i class="far fa-newspaper"></i></button></abbr>
+      <button id="status_order-dashboard"></button>
+      <button id="new_job_number-dashboard"></button>
+      <button id="customer_name-dashboard"></button>
+      <div class="field-dashboard" id="order_date-box">
+        <label for="">Order Date</label>
+        <span id="order_date-dashboard"></span>
+      </div>
+      <div class="field-dashboard" id="due_date_order-box">
+        <label for="">Due Date</label>
+        <span id="due_date_order-dashboard"></span>
+      </div>
+      <div class="field-dashboard" id="delivery_date-box">
+        <label for="">Delivery Date</label>
+        <span id="delivery_date-dashboard"></span>
+      </div>
+      <div class="field-dashboard" id="po_no-box">
+        <label for="">PO No / Job Name</label>
+        <span id="po_no-dashboard"></span>
+      </div>
+      <div class="field-dashboard" id="drawing_count-box">
+        <label for="">Total Drawing</label>
+        <span id="drawing_count-dashboard"></span>
+      </div>
+    </div>
+
+    <section id="wrap-drawing-info">
+      <section class="row-zoom-floor">
+        <div class="content-btn-zoom-floor">
+          <button id="zoom-floor-in" value="zoom-floor-in" onclick="setZoomBody(this.value)">
+            <i class="fa fa-lg fa-search-plus"></i>
+          </button>
+          <button id="zoom-floor-out" value="zoom-floor-out" onclick="setZoomBody(this.value)">
+            <i class="fa fa-lg fa-search-minus"></i>
+          </button>
+          <span style="font-weight: bold; color: black !important; font-size: 20px !important;" id="zoom-note"></span>
+        </div>
+      </section>
+      <section class="wrap-content-drawing">
+        <div class="add-zoom-content" id="drawing-section-dashboard">
+          <img src="../../assets/drawings/draw-1.png" alt="">
+        </div>
+      </section>
+    </section>
+    <div id="product-section-dashboard">
+      <div id="product-header-box">
+        <button id="reprocess_id-dashboard"></button>
+        <button id="product_name-dashboard"></button>
+      </div>
+      <div id="product-dashboard-box">
+        <div class="field-dashboard" id="product_type-box">
+          <label for="">Product Type</label>
+          <span id="product_type-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="product_size-box">
+          <label for="">Product Type</label>
+          <span id="product_size-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="treatment-box">
+          <label for="">Treatment</label>
+          <span id="treatment-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="special_treatment-box">
+          <label for="">Special Treatment</label>
+          <span id="special_treatment-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="material-box">
+          <label for="">Material</label>
+          <span id="material-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="spec-box">
+          <label for="">Marking</label>
+          <span id="spec-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="qty-box">
+          <label for="">QTY</label>
+          <span id="qty-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="price-box">
+          <label for="">Price</label>
+          <span id="price-dashboard"></span>
+        </div>
+        <div class="field-dashboard" id="amount-box">
+          <label for="">Amount</label>
+          <span id="amount-dashboard"></span>
+        </div>
+      </div>
+    </div>
+    <div id="process-section-dashboard">
+      <div id="process-lists-box-title">
+        <label for="">Process Lists</label>
+      </div>
+      <section id="process-box-lists-detail">
+        <section id="process-lists-box" ondragover="allowDrop(event)"></section>
+      </section>
+    </div>
+  </section>
+
+  <!-- WRAP PRINT SECTION -->
+  <section id="report-print-temp"></section>
+</section>
+
+<section class="modal modal-sm" id="modal-retract-process">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <h2 id="title-retract-process"></h2>
+    <div class="product-name-section form-input basic-flex-reverse">
+      <label>Reason to retract</label>
+      <input id="retract-process-value">
+    </div>    
+  </section>
+  <section class="modal-foot">
+    <button class="update" id="retract-process-act" ><i class="fas fa-undo"></i> Retract Process</button>
+  </section>
+</section>
+
+<section class="modal" id="modal-lists-processes">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <h2 id="title-lists-process"></h2>
+    <div id="lists-processes-view" class="form-input basic-flex-reverse">
+    </div>    
+  </section>
+  <section class="modal-foot">
+    <!-- <button class="update" id="retract-process-act"><i class="fas fa-undo"></i> Retract Process</button> -->
+  </section>
+</section>
+
+<section class="modal modal-lg" id="modal-print-processes">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <div id="filter-print-process">
+      <span id="title-print-process">
+        <i>Daily Productions : </i>
+        <b></b>
+      </span>
+      <span id="date-print-process"></span>
+      <div class="form-input">
+        <label for="">Select Process</label>
+        <select id="print-process-lists"></select>
+      </div>
+    </div>
+    <div id="print-processes-view" class="">
+      
+    </div>    
+  </section>
+  <section class="modal-foot">
+    <button class="update" id="print-process-act" onclick="generateWorkOrder('multipel')" ><i class="fas fa-print"></i> Print All Work Order</button>
+    <button class="update" id="print-process-select-act" onclick="generateWorkOrder('sigle')" ><i class="fas fa-print"></i> Print Select Work Order</button>
+  </section>
+</section>
+
+<!-- Print Excel Table -->
+<div style="display: none;" class="no-border-bg tableScroll clone-tb-print" id="wrap-tabel-print">
+  <table class="no-border-bg" id="table-dashboard-process-print" style="border-collapse: collapse; width: 100%; border: 0;">
+    <thead></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+</div>

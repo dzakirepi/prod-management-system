@@ -1,0 +1,336 @@
+.completed, .status-col-shipping.completed {
+  background: var(--cpi-clr-prp-3);
+  color: var(--cpi-clr-wht-1);
+}
+
+.delivery, .status-col-shipping.delivery {
+  background: var(--cpi-clr-prp-2);
+  color: var(--cpi-clr-wht-1);
+}
+
+body .content-wrap {
+  display: grid;
+  grid-template-rows: max-content 1fr;
+  gap: 0px;
+}
+body .content-wrap .button-update {
+  background: var(--cpi-clr-org-1);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap .button-update:hover {
+  box-shadow: var(--main-neon-wht-light);
+}
+body .content-wrap .form-input {
+  display: flex !important;
+}
+body .content-wrap .form-input label {
+  width: 100px;
+}
+body .content-wrap #delivery-shipping-section {
+  display: flex;
+  overflow: hidden;
+  border-radius: 0.5em;
+  border: 1px solid var(--cpi-clr-wht-1);
+  margin-left: auto;
+}
+body .content-wrap #delivery-shipping-section #delivery-shipping-date {
+  width: 150px;
+}
+body .content-wrap #delivery-shipping-section button {
+  border-radius: 0px;
+  border: 0px solid transparent;
+  width: 170px;
+}
+body .content-wrap #delivery-shipping-section #set-delivery {
+  background: var(--cpi-clr-prp-2);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap #delivery-shipping-section #complete-delivery {
+  background: var(--cpi-clr-prp-3);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap .table-container {
+  width: 100%;
+  padding-top: 0px;
+  max-height: 90vh !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_scroll {
+  max-height: 80vh !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_scroll .dataTables_scrollBody {
+  max-height: 75vh !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_paginate ul.pagination {
+  margin-top: -1em !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_info {
+  margin-top: -0.3em !important;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order, body .content-wrap .table-container .dataTables_wrapper .col-status_order {
+  min-width: 150px;
+  text-align: center;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-status_order .status-col-order, body .content-wrap .table-container .dataTables_wrapper .col-status_order .status-col-order {
+  padding: 0.5em 1em;
+  width: 100%;
+  text-shadow: var(--main-neon-wht-light);
+  background: var(--cpi-clr-grn-1);
+  color: var(--cpi-clr-wht-1);
+  border: 0.1em solid var(--cpi-clr-wht-1);
+}
+body .content-wrap .table-container .dataTables_wrapper .head-job_number, body .content-wrap .table-container .dataTables_wrapper .col-job_number, body .content-wrap .table-container .dataTables_wrapper .head-new_job_number, body .content-wrap .table-container .dataTables_wrapper .col-new_job_number, body .content-wrap .table-container .dataTables_wrapper .head-reprocess_id, body .content-wrap .table-container .dataTables_wrapper .col-reprocess_id {
+  min-width: 80px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-qty, body .content-wrap .table-container .dataTables_wrapper .col-qty .head-product_type,
+body .content-wrap .table-container .dataTables_wrapper .col-product_type {
+  min-width: 50px;
+  text-align: center;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-target_date, body .content-wrap .table-container .dataTables_wrapper .col-target_date,
+body .content-wrap .table-container .dataTables_wrapper .head-act_date, body .content-wrap .table-container .dataTables_wrapper .col-act_date,
+body .content-wrap .table-container .dataTables_wrapper .head-order_date, body .content-wrap .table-container .dataTables_wrapper .col-order_date,
+body .content-wrap .table-container .dataTables_wrapper .head-due_date, body .content-wrap .table-container .dataTables_wrapper .col-due_date,
+body .content-wrap .table-container .dataTables_wrapper .head-due_date_order, body .content-wrap .table-container .dataTables_wrapper .col-due_date_order,
+body .content-wrap .table-container .dataTables_wrapper .head-delivery_date, body .content-wrap .table-container .dataTables_wrapper .col-delivery_date {
+  min-width: 100px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-customer_id, body .content-wrap .table-container .dataTables_wrapper .col-customer_id,
+body .content-wrap .table-container .dataTables_wrapper .head-product_name, body .content-wrap .table-container .dataTables_wrapper .col-product_name,
+body .content-wrap .table-container .dataTables_wrapper .head-product_size, body .content-wrap .table-container .dataTables_wrapper .col-product_size,
+body .content-wrap .table-container .dataTables_wrapper .head-po_no, body .content-wrap .table-container .dataTables_wrapper .col-po_no,
+body .content-wrap .table-container .dataTables_wrapper .head-qty, body .content-wrap .table-container .dataTables_wrapper .col-qty,
+body .content-wrap .table-container .dataTables_wrapper .head-price, body .content-wrap .table-container .dataTables_wrapper .col-price,
+body .content-wrap .table-container .dataTables_wrapper .head-amount, body .content-wrap .table-container .dataTables_wrapper .col-amount,
+body .content-wrap .table-container .dataTables_wrapper .head-spec, body .content-wrap .table-container .dataTables_wrapper .col-spec,
+body .content-wrap .table-container .dataTables_wrapper .head-drawing_id, body .content-wrap .table-container .dataTables_wrapper .col-drawing_id {
+  min-width: 50px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-qty, body .content-wrap .table-container .dataTables_wrapper .col-qty,
+body .content-wrap .table-container .dataTables_wrapper .head-price, body .content-wrap .table-container .dataTables_wrapper .col-price,
+body .content-wrap .table-container .dataTables_wrapper .head-amount, body .content-wrap .table-container .dataTables_wrapper .col-amount {
+  text-align: left;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-treatment, body .content-wrap .table-container .dataTables_wrapper .col-treatment {
+  min-width: 200px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-material, body .content-wrap .table-container .dataTables_wrapper .col-material {
+  min-width: 120px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-special_treatment, body .content-wrap .table-container .dataTables_wrapper .col-special_treatment, body .content-wrap .table-container .dataTables_wrapper .head-customer_name, body .content-wrap .table-container .dataTables_wrapper .col-customer_name, body .content-wrap .table-container .dataTables_wrapper .head-po_no, body .content-wrap .table-container .dataTables_wrapper .col-po_no {
+  min-width: 300px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-product_name, body .content-wrap .table-container .dataTables_wrapper .col-product_name {
+  min-width: 1200px;
+}
+body .content-wrap .table-container .dataTables_wrapper .status-col-shipping {
+  width: 100px;
+}
+body .content-wrap .table-container .dataTables_wrapper .head-customer_alias, body .content-wrap .table-container .dataTables_wrapper .col-customer_alias {
+  min-width: 100px;
+}
+body .content-wrap .table-container #add-sales {
+  background: var(--cpi-clr-blu-1);
+  color: var(--cpi-clr-wht-1);
+}
+body .content-wrap .table-container .button-set:hover {
+  box-shadow: var(--main-neon-wht-medium);
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section {
+  display: flex;
+  gap: 0.5em;
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order {
+  border: 0.1em solid transparent;
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order:hover {
+  border: 0.1em solid var(--cpi-clr-wht-1);
+  background: transparent;
+  color: var(--cpi-clr-wht-1);
+  filter: brightness(100%) !important;
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order.not-active {
+  filter: brightness(30%);
+}
+body .content-wrap .table-container #table-sales-crud #status-opt-section .status-opt-order.active {
+  filter: brightness(100%) !important;
+}
+body .content-wrap .table-container #table-sales-crud #set-period-order {
+  margin-right: auto;
+}
+body .content-wrap .table-container #table-sales-crud .form-input {
+  display: flex !important;
+}
+body .content-wrap .table-container #table-sales-crud .form-input label {
+  width: 100px;
+}
+body .content-wrap .table-container #table-sales-crud .form-input span {
+  font-size: var(--font-size-x2large);
+  color: var(--cpi-clr-wht-1);
+  padding-left: 0.5em;
+  font-weight: bolder;
+  margin: auto 0px;
+}
+body .content-wrap .table-container #table-sales-crud .title-table {
+  margin-right: 2em;
+}
+body #modal-print-preview[type=preview] #preview-print-content .box-label-print {
+  display: grid !important;
+  grid-template-rows: max-content 1fr !important;
+}
+body #modal-print-preview[type=preview] #preview-print-content .box-label-print label {
+  font-size: 16px !important;
+}
+body #modal-print-preview[type=preview] .btn-edit, body #modal-print-preview[type=preview] .btn-print {
+  display: none;
+}
+body #modal-print-preview[type=proceedPdf] .btn-edit, body #modal-print-preview[type=proceedPdf] .btn-print {
+  display: block;
+}
+body #modal-print-preview[type=proceedPdf] .btn-proceed {
+  display: none !important;
+}
+body #modal-print-preview[type=proceedPdf] .title-text {
+  font-size: 14px !important;
+}
+body #modal-print-preview[type=proceedPdf] .job-no-print {
+  width: 115px !important;
+}
+body #modal-print-preview.show {
+  display: grid !important;
+}
+body #modal-print-preview {
+  overflow: hidden !important;
+}
+body #modal-print-preview .header-print-preview {
+  display: flex;
+  align-items: center;
+  background: var(--cpi-clr-blk-2);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+body #modal-print-preview .header-print-preview span {
+  font-size: var(--font-size-large);
+  color: white;
+  font-weight: bold;
+  margin: 1rem auto 1rem 1rem;
+}
+body #modal-print-preview .header-print-preview .btn-print, body #modal-print-preview .header-print-preview .btn-proceed, body #modal-print-preview .header-print-preview .btn-edit {
+  color: white;
+  font-weight: bold;
+  font-size: var(--font-size-medium);
+  border-radius: 0;
+  height: 100%;
+  font-weight: bold;
+}
+body #modal-print-preview .header-print-preview .btn-print {
+  background: var(--cpi-clr-blu-1);
+}
+body #modal-print-preview .header-print-preview .btn-proceed, body #modal-print-preview .header-print-preview .btn-edit {
+  background: var(--cpi-clr-blu-2);
+}
+body #modal-print-preview .header-print-preview #pdf-style-drawing, body #modal-print-preview .header-print-preview #pdf-barcode {
+  border-radius: 0.25em;
+  border: 2px solid var(--main-clr-wht-1);
+  overflow: hidden;
+  display: flex;
+}
+body #modal-print-preview .header-print-preview #pdf-style-drawing .button-set, body #modal-print-preview .header-print-preview #pdf-barcode .button-set {
+  border-radius: 0 !important;
+  border: 0 !important;
+  font-size: var(--font-size-medium) !important;
+  display: block;
+}
+body #modal-print-preview .header-print-preview #pdf-style-drawing .button-set:hover, body #modal-print-preview .header-print-preview #pdf-barcode .button-set:hover {
+  background: var(--cpi-clr-org-1) !important;
+}
+body #modal-print-preview .header-print-preview #pdf-style-drawing .active, body #modal-print-preview .header-print-preview #pdf-barcode .active {
+  background: var(--cpi-clr-org-1) !important;
+  font-weight: bold;
+}
+body #modal-print-preview .header-print-preview #pdf-style-drawing .button-set:nth-child(1), body #modal-print-preview .header-print-preview #pdf-barcode .button-set:nth-child(1) {
+  border-right: 2px solid var(--cpi-clr-wht-1) !important;
+}
+body #modal-print-preview .modal-content {
+  gap: 0 !important;
+}
+body #modal-print-preview .modal-content table td, body #modal-print-preview .modal-content table th {
+  background: white !important;
+}
+body #modal-print-preview .modal-content #preview-print-content {
+  background: var(--cpi-clr-blk-3);
+  padding: 1rem;
+}
+body #modal-print-preview .modal-content #preview-print-content .header-content-print p {
+  font-size: 20px !important;
+}
+body #modal-print-preview .modal-content #preview-print-content .box-label-print .select-drawing-id-label {
+  display: grid;
+  grid-template-columns: 35px max-content auto;
+  align-items: center;
+  gap: 3px;
+  border-bottom: 1px solid black;
+}
+body #modal-print-preview .modal-content #preview-print-content .box-label-print .select-drawing-id-label .select2-container--default .select2-selection--single {
+  border: 0 !important;
+}
+body #modal-print-preview .modal-content #preview-print-content .box-label-print .select-drawing-id-label label {
+  text-align: center;
+}
+body #modal-print-preview .modal-content #preview-print-content .box-label-print .select-drawing-id-label .label-no {
+  display: grid;
+  background: black;
+  height: 100%;
+}
+body #modal-print-preview .modal-content #preview-print-content .box-label-print .select-drawing-id-label .label-no label {
+  margin: auto;
+  color: white !important;
+}
+body #modal-print-preview .modal-content #preview-print-content .box-label-print .select-drawing-id-label .label-title label {
+  font-weight: bold;
+}
+
+body #report-print-temp {
+  background: white;
+}
+body #report-print-temp span, body #report-print-temp td, body #report-print-temp label, body #report-print-temp p {
+  color: black !important;
+}
+body #report-print-temp .report-print h3 {
+  margin: 0;
+  padding: 0;
+}
+body #report-print-temp .report-print td, body #report-print-temp .report-print th, body #report-print-temp .report-print p, body #report-print-temp .report-print label, body #report-print-temp .report-print option, body #report-print-temp .report-print select {
+  font-size: 14px !important;
+  color: black !important;
+}
+body #report-print-temp .report-print table {
+  border-collapse: collapse;
+  width: 100% !important;
+}
+body #report-print-temp .report-print table td {
+  background: white !important;
+}
+body #report-print-temp .report-print table td, body #report-print-temp .report-print table th {
+  color: black !important;
+  background: white !important;
+  border: 0.5px solid black;
+  padding: 1px;
+  background: transparent !important;
+}
+body #report-print-temp .report-print table td:hover, body #report-print-temp .report-print table th:hover {
+  background: transparent;
+}
+body #report-print-temp .report-print table tr:hover td {
+  background: white !important;
+}
+
+#table-shipping_wrapper thead th {
+  background: var(--cpi-clr-blu-2) !important;
+}
+#table-shipping_wrapper tbody tr td {
+  background: var(--main-clr-wht-1);
+  color: var(--main-clr-blk-1);
+  padding-bottom: 10px !important;
+  padding-top: 10px !important;
+}/*# sourceMappingURL=shipping.css.map */

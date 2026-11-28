@@ -1,0 +1,125 @@
+body{
+  .content-wrap{
+    display: grid;
+    grid-template-rows: max-content;
+    gap: 2em;
+
+    .layout-kurs.active{
+      background: var(--cpi-clr-org-1);
+    }
+    
+    #kurs-layout-section{
+      #table-kurs-section{
+        display: block;
+        max-height: 90vh;
+      } 
+      #grid-kurs{
+        display: none;
+        padding: 1em;
+        .kurs-box{
+          display: grid;
+          padding: 1em 1.5em;
+          background: var(--cpi-clr-blu-1);
+          border-radius: 1em;
+          gap: .5em 1em;
+          grid-template-columns: max-content 1fr;
+          grid-template-rows: max-content 1fr;
+          grid-template-areas: 
+            "name name"
+            "icon info"
+          ;
+          &:hover{
+            background: var(--cpi-clr-org-1);
+          }
+          .kurs-info{
+            grid-area: info;
+          }
+          span{
+            text-align: left;
+            margin-bottom: auto;
+            font-size: var(--font-size-medium);
+            display: flex;
+            gap: .5em
+          }
+          .box-icon{
+            grid-area: icon;
+            font-size: 5em;
+            color: var(--cpi-clr-wht-1);
+            margin: auto 0px;
+          }
+          .box-kurs-name{
+            grid-area: name;
+            font-size: var(--font-size-large);
+            margin-top: auto;
+            font-weight: bolder;
+            padding-bottom: .25em;
+            border-bottom: .1em solid var(--cpi-clr-wht-1);
+          }
+        }
+      } 
+    }
+    #kurs-layout-section.grid{
+      #table-kurs-section{
+        display: none;
+      } 
+      #grid-kurs{
+        display: grid;
+        gap: 1em;
+        grid-template-columns: repeat(6, auto);
+        overflow: auto;
+        max-height: 90vh;
+      } 
+    }
+    
+    .table-container{
+      width: 100%;
+      padding-top: 0px;
+      max-height: 90vh;
+      .dataTables_wrapper{
+        .dataTables_scroll{
+          max-height: 85vh !important;
+          .dataTables_scrollBody{
+            max-height: 75vh !important;
+            overflow: auto;
+          }
+          .col-no, .head-no{
+            min-width: 50px;
+            text-align: center;
+          }
+          .head-kurs_before, .col-kurs_before, .head-kurs_after, .col-kurs_after{
+            min-width: 250px;
+            text-align: right;
+          }
+          .head-kurs, .col-kurs, .head-country_curr_name, .col-country_curr_name{
+            min-width: 120px;
+            text-align: center;
+          }
+          .head-kurs_update, .col-kurs_update, .head-kurs_update_by, .col-kurs_update_by{
+            min-width: 250px;
+            text-align: center;
+          }
+          .head-kurs_id, .col-kurs_id, .head-country_code, .col-country_code{
+            min-width: 80px;
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
+
+body.white-theme{
+  .content-wrap{
+
+  }
+}
+
+@media screen and (max-device-width: 1500px) {
+  body{
+    #doContent{
+      .content-wrap{
+        height: calc(100vh - 15em) !important;
+      }
+    }
+  }
+}

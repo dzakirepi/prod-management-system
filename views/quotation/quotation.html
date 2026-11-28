@@ -1,0 +1,543 @@
+<section class="content-wrap">
+  <div class="table-container">
+    <section class="table-crud-button" id="table-quotation-crud">
+      <button class="button-set" id="add-quotation" onclick="openAddDocAdm('add')"><i class="fa fa-plus-square"></i> &nbsp;Add Quotation</button>
+      <button data-value="sales-order" id="sales-order-link" class="button-set status-sales-order">Sales Order Lists</button>
+      <div id="status-opt-section" style="display: none;">
+        <button data-value="delivery" class="button-set status-opt-quotation delivery">Quotation</button>
+        <button data-value="completed" class="button-set status-opt-quotation completed">Sales Order</button>
+      </div>
+      <div class="form-input basic-flex">
+        <label>Start Date : </label>
+        <input type="date" id="start-date-quotation">
+      </div>
+      <div class="form-input basic-flex">
+        <label>End Date : </label>
+        <input type="date" id="end-date-quotation">
+      </div>
+      <button class="button-set" id="set-period-quotation"><i class="fa fa-search"></i> Filter</button>
+      <button style="display: none;" class="button-set" data-value="all" id="set-all-quotation"><i class="fas fa-border-all"></i>All</button>
+      <button class="button-set" id="export-report-quotation" value="quotation-all" onclick="ExcelReportSales(this, 'table-print-excel')"><i class="fas fa-download"></i> Print Report</button>
+      <div id="delivery-quotation-section">
+        <input type="date" id="delivery-quotation-date">
+        <button class="quotation-delivery-act button-set" value="delivery" id="set-delivery"><i class="fa fa-truck"></i> Set Delivery</button>
+        <button class="quotation-delivery-act button-set" value="completed" id="complete-delivery"><i class="fa fa-check"></i> Complete</button>
+      </div>
+      <!-- <button value="preview" class="button-set" id="preview-print-quotation" onclick="printPdfQuotationPreview(this)"><i class="fa fa-print"></i> Print Label</button> -->
+    </section>
+    <section id="quotation-report-overview">
+      <div class="quotation-report-box" id="total-month-quotation">
+        <label for="">Total Pengeluaran Quotation Bulan Ini</label>
+        <span class="quotation-value" id="count-sum-all"></span>
+      </div>
+      <div class="quotation-report-box" id="leftover-month-quotation">
+        <label for="">Sisa Pengeluaran Quotation Bulan Ini</label>
+        <span class="assets-value" id="count-sum-revision-open"></span>
+      </div>
+      <div class="quotation-report-box" id="total-period-quotation">
+        <label for="">Total Pengeluaran PO Bulan Ini</label>
+        <span class="assets-value" id="count-sum-approved"></span>
+      </div>
+    </section>
+    <section style="display: none;" class="zoomContent section-no-data" id="quotation-lists-no-data">
+      <span>There are no order ready to deliver or complete yet.</span>
+    </section>
+    <div class="table-container" id="table-quotation-section">
+      <table id="table-quotation">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="table-container" id="table-quotation-detail-section">
+      <table id="table-quotation-detail">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-container" id="table-print-excel-section">
+      <table id="table-print-excel">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- WRAP PRINT SECTION -->
+  <section id="report-print-temp"></section>
+</section>
+
+<!-- PREVIEW PRINT -->
+<section class="modal" id="modal-print-preview" style="height: 95% !important;max-height: 100% !important;display:none; width: fit-content;">
+  <section class="modal-head">
+    <button id="header-modal-print-preview" class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section style="padding: 0; margin: 0; overflow-y: scroll !important;" class="modal-content">
+    <section class="header-print-preview">
+      <span >Print Quotation</span>
+      <button action="generatePdf" onclick="printPreviewQuotation(this, 'print-preview-box')" class="btn-print"><i class="fa fa-print"></i> Print PDF</button>
+    </section>
+    <section style="zoom: 1.5;">
+      <section id="preview-print-content" class="print-content">
+        <section style="background: white;" class="wrap-drawing-print">
+          <section id="print-preview-box" style="display: grid; row-gap: 1rem; background: #2a2939;"></section>
+        </section>
+      </section>
+    </section>
+  </section>
+</section>
+
+<section class="modal modal-lg modal-master" id="modal-update-po-quo">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section class="" id="sales-update-info">
+      <section id="title-po-number-section">
+        <h2 id="title-customer-quo">Add New Order</h2>
+        <button class="button-set" id="po-number-order"></button>
+      </section>
+
+      <section id="header-info-order" class="select2-100">
+        <div class="form-input basic-flex-reverse">
+          <label>PO No / Job Name : </label>
+          <input id="quo-po-no-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Order Date : </label>
+          <input type="date" id="quo-order-date-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Due Date : </label>
+          <input type="date" id="quo-due-date-field">
+        </div>
+      </section>
+      
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button class="add" id="add-sales-act"><i class="fa fa-plus"></i> Set to sales order</button>
+  </section>
+</section>
+
+<!-- MODAL FOR UPLOAD DOCUMENT --ir -->
+<section class="modal modal-xlg" id="modal-adm-doc">
+  <section class="modal-head">
+    <button class="modal-close" id="modal-close-set-adm-doc" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section id="adm-field-section">
+      <div id="add-adm-doc-opts"></div>
+      <div id="quotation-action">
+        <button class="button-set" id="view-quotation"><i class="bi bi-file-earmark-pdf-fill"></i> Preview Quotation</button>
+      </div>
+      
+      <div class="basic-flex" id="cust-kurs-quo">
+        <div class="form-input all" id="adm-title-field">
+          <label id="modal-adm-do-text" for="adm-title"></label>
+          <div class="input-form">
+            <input type="text" id="adm-title">
+          </div>
+        </div>
+        <section class="nothing" id="adm-company-section">
+          <div class="form-input all" id="adm-company-box">
+            <label for="adm-company">Send To: </label>
+            <div class="input-form">
+              <select id="adm-company"></select>
+            </div>
+          </div>
+        </section>
+    
+        <section class="nothing" id="adm-company-kurs-section">
+          <div class="form-input all" id="adm-company-kurs-box">
+            <label for="adm-company-kurs">Selected Currency:</label>
+            <div class="input-form">
+              <select id="adm-company-kurs">
+                <!-- <option value="IDR">IDR - Default</option> -->
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- QUOTATION FIELDS --ir -->
+      <section data-adm="quotation" class="adm-header-section">
+        <button class="adm-header-button" data-adm="quotation">Quotation Fields</button>
+        <section class="adm-header-fields">
+          <div class="form-input field-po field-quotation field-invoice" id="adm-quo-no-field">
+            <label for="adm-quo-no">Quotation No: </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-quo-no">
+              <span class="quo-no-format">/MKT-CPPI/Bulan/Tahun</span>
+            </div>
+          </div>
+          <div class="form-input" id="adm-quo-date-field">
+            <label for="adm-quo-date">Quotation Date: </label>
+            <div class="input-form">
+              <input type="date" class="trigger-field date-field" id="adm-quo-date">
+            </div>
+          </div>
+          <div class="form-input" id="adm-quo-due-field">
+            <label for="adm-quo-due">Quotation Due Date: </label>
+            <div class="input-form">
+              <input type="date" class="trigger-field date-field" id="adm-quo-due">
+            </div>
+          </div>
+          <div class="form-input" id="adm-quo-rev-field">
+            <label for="adm-quo-rev">Quotation Revision: </label>
+            <div class="input-form">
+              <input type="number" class="trigger-field" id="adm-quo-rev">
+            </div>
+          </div>
+          <div class="form-input" id="adm-pph-field">
+            <label for="adm-pph">PPH: </label>
+            <div class="input-form">
+              <input type="number" class="trigger-field" id="adm-pph">
+            </div>
+          </div>
+          <div class="form-input" id="adm-ppn-field">
+            <label for="adm-ppn">PPN: </label>
+            <div class="input-form">
+              <input type="number" class="trigger-field" id="adm-ppn">
+            </div>
+          </div>
+          <div class="form-input" id="adm-up-quo-field">
+            <label for="adm-up-quo">Up: </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-up-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-cc-quo-field">
+            <label for="adm-cc-quo">CC: </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-cc-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-note-quo-field">
+            <label for="adm-note-quo">Note: </label>
+            <div class="input-form">
+              <textarea rows="10" class="trigger-field" id="adm-note-quo"></textarea>
+            </div>
+          </div>
+          <div class="form-input" id="adm-title-product-quo-field">
+            <label for="adm-title-product-quo">Quotation Title: </label>
+            <div class="input-form">
+              <input class="trigger-field" id="adm-title-product-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-delivery-quo-field">
+            <label for="adm-delivery-quo">Estimated Delivery: </label>
+            <div class="input-form">
+              <input class="trigger-field" id="adm-delivery-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-email-quo-field">
+            <label for="adm-email-quo">Email: </label>
+            <div class="input-form">
+              <input class="trigger-field" id="adm-email-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-discount-quo-field">
+            <label for="adm-discount-quo">Discount: </label>
+            <div class="input-form">
+              <input class="trigger-field" id="adm-discount-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-made-quo-field">
+            <label for="adm-made-quo">Made By : </label>
+            <div class="input-form">
+              <select class="trigger-field" id="adm-made-quo">
+                <option value="Nanda Rido">Nanda Rido</option>
+                <option value="Adnan Jati">Adnan Jati</option>
+                <option value="Siti Nurjanah">Siti Nurjanah</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-input" id="adm-made-pos-quo-field">
+            <label for="adm-made-pos-quo">Made By Position: </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-made-pos-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-check-quo-field">
+            <label for="adm-check-quo">Checked By : </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-check-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-check-pos-quo-field">
+            <label for="adm-check-pos-quo">Checked By Position: </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-check-pos-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-approve-quo-field">
+            <label for="adm-approve-quo">Approved By : </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-approve-quo">
+            </div>
+          </div>
+          <div class="form-input" id="adm-approve-pos-quo-field">
+            <label for="adm-approve-pos-quo">Approved By Position: </label>
+            <div class="input-form">
+              <input type="text" class="trigger-field" id="adm-approve-pos-quo">
+            </div>
+          </div>
+        </section>
+      </section>
+      
+      <!-- PRODUCTS FIELDS --ir -->
+      <section data-adm="product" class="adm-header-section">
+        <section class="wrap-btn-product-list">
+          <button class="button-set" id="add-product-quotation">Add Product</button>
+          <button class="adm-header-button" data-adm="quotation">Product Lists</button>
+        </section>
+        <section class="adm-header-fields" id="adm-product-fields">
+          <section id="product-quotation-lists"></section>
+        </section>
+        <div class="product-quotation-box" id="product-quotation-template">
+          <div class="quo-product-no-box">
+            <label style="display: none;" class="button-set">No 1</label>
+            <button title="Remove" class="button-set cancel-product"><i class="bi bi-trash3"></i></button>
+            <button onclick="setStatusProduct(this)" class="button-set status-product" title="Approve" value="approve"><i class="fa fa-check"></i></button>
+          </div>
+          <label class="button-set no-box">No 1</label>
+          <div class="quo-product-name-box form-input basic-flex-reverse">
+            <!-- <label>Product Name : </label> -->
+            <input list="browsers" name="browser" id="browser" class="quo-product-name-field" onkeyup="triggerChangeFieldQuo(this)" onchange="triggerChangeFieldQuo(this);">
+            <datalist id="browsers">
+              <option value="Core">
+              <option value="Pin">
+              <option value="Angular">
+              <option value="Guide">
+              <option value="Ejector">
+              <option value="Bush">
+              <option value="Return">
+              <option value="Sleeve">
+            </datalist>
+          </div>
+          <div class="quo-product-size-box basic-flex-reverse">
+            <!-- <label>Product Size: </label> -->
+            <div class="basic-flex input-size-quo">
+              <!-- <span>φ</span> -->
+              <div class="form-input">
+                <input id="quo-product-field" type="number" onkeyup="triggerChangeFieldQuo(this)" onchange="triggerChangeFieldQuo(this)" class="quo-product-size-field">
+              </div>
+              <span class="quo-product-size-x-field">x</span>
+              <div class="form-input">
+                <input id="quo-product-wide-field" type="number" onkeyup="triggerChangeFieldQuo(this)" onchange="triggerChangeFieldQuo(this)" class="quo-product-size-field">
+              </div>
+              <!-- <span>mm</span> -->
+            </div>
+          </div>
+          <div class="quo-product-qty-box form-input basic-flex-reverse">
+            <!-- <label>Qty : </label> -->
+            <input onkeyup="triggerChangeFieldQuo(this)" onchange="triggerChangeFieldQuo(this);" type="number" class="quo-product-qty-field">
+          </div>
+          <div class="quo-product-price-box form-input basic-flex-reverse">
+            <!-- <label>Price : </label> -->
+            <input onkeyup="triggerChangeFieldQuo(this)" onchange="triggerChangeFieldQuo(this);" type="number" class="quo-product-price-field">
+          </div>
+          <div class="quo-product-material-box sales-material-section form-input basic-flex-reverse">
+            <!-- <label>Material : </label> -->
+            <select onkeyup="triggerChangeFieldQuo(this)" onchange="triggerChangeFieldQuo(this);" class="quo-product-material-field"></select>
+            <!-- <input class="quo-product-material-field"> -->
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="hide adm-preview-section" id="adm-preview-section">
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button class="modal-submit" id="set-adm-doc-button" ><i class="fa fa-upload"></i> Add Document</button>
+    <button style="display: none;" onclick="generateHtmlToPdf(this, 'adm-preview-section')" class="modal-submit" id="print-adm-doc-button" ><i class="fas fas fa-print"></i> Print Document</button>
+  </section>
+</section>
+
+<section style="display: none;" class="report-print wrap-print-content" id="form-adm-quotation">
+  <section class="canvas-content report-print" style="height: 1005px; width: 710px; padding: 1rem; background: white; display: grid; grid-template-rows: max-content 1fr">
+    <section class="header-quotation">
+      <section style="display: flex; gap: 0.5rem; align-items: center;">
+        <img style="width: 80px;" src="assets/logo/logo_cpi.png" alt="">  
+        <section>
+          <h3 class="title-text" style="font-size: 18px; margin: 0;">PT.CHAMPION PRECISION PARTS INDONESIA</h3>
+          <p style="margin: 0;">Kawasan Industri Jababeka Tahap 3, Jl.Tekno Raya, Blok D1-C</p>
+          <p style="margin: 0;">Desa Pasir Gombong, Kec. Cikarang Utara, Bekasi 17530, Indonesia</p>
+          <p style="margin: 0;">TEL: 021-8984-4460  FAX: 021-8984-4461</p>
+        </section>
+        <p class="page-no" style="text-align: right; margin: 0; margin-bottom: auto !important; margin-left: auto !important;">Page 1 of 1</p>
+      </section>
+
+      <section style="display: flex;">
+        <table style="width: 100%; flex: 1;">
+          <tr>
+            <td colspan="2" style="border: 0 !important; font-weight: bold; font-size: 18px !important; padding: 5px 0;">CUSTOMER</td>
+          </tr>
+          <tr>
+            <td style="border: 0; width: 55px;">Company</td>
+            <td style="border: 0;">: <span class="adm-company-name"></span> <span style="display: none;" class="adm-company-address"></span></td>
+          </tr>
+          <tr>
+            <td style="border: 0; width: 55px; margin-top: 0px; margin-bottom: auto; display: flex;">Attn </td>
+            <td style="border: 0;">: <span class="nothing input-field adm-up-quo-text">Input Someone</span> </td>
+          </tr>
+          <tr>
+            <td style="border: 0;">Cc </td>
+            <td style="border: 0;">: <span class="nothing input-field adm-cc-quo-text">Input Someone</span> </td>
+          </tr>
+          <tr>
+            <td style="border: 0;">Telp. </td>
+            <td style="border: 0;">: <span class="adm-company-telp"></span> </td>
+          </tr>
+          <tr>
+            <td style="border: 0;">Fax </td>
+            <td style="border: 0;">: <span class="adm-company-fax"></span> </td>
+          </tr>
+          <tr>
+            <td style="border: 0;">Email </td>
+            <td style="border: 0;">: <span class="nothing input-field adm-email-quo-text">Input Email</span></td>
+          </tr>
+        </table>
+        <table style="width: 100%; flex: 0.9;" >
+          <tr>
+            <td style="text-align: right; border: 0 !important; padding: 5px 0;"><span style="font-weight: bold; font-size: 18px !important; border-bottom: 1px solid black !important;">QUOTATION</span></td>
+          </tr>
+          <tr>
+            <!-- <td style="border: 0; border-top: 1px solid black !important; width: 145px;">Quotation No</td> -->
+            <td style="border: 0; text-align: right;"><span class="nothing input-field adm-quo-no-text">Input</span> <span class="quo-no-format"></span></td>
+          </tr>
+          <tr>
+            <td style="border: 0; text-align: right;">Rev:<span class="nothing input-field adm-quo-rev-text">Input Quotation Revision</span> </td>
+          </tr>
+        </table>
+      </section>
+
+    </section>
+    <section class="body-quotation" style="display: grid; grid-template-rows: max-content 1fr max-content max-content max-content;">
+      <p>
+        Dear Sir, <br> Thank you very much for giving us the opportunity to offer you this quotation
+      </p>
+      <section style="border: 1px solid black; height: 100%;">
+        <table class="wrap-tb-quotation-print" style="height: inherit;">
+          <thead>
+            <tr>
+              <th style="border-left: 0 !important; width: 36px; border-top: 0 !important; border-right: 0 !important;">Item No</th>
+              <th style="width: 300px; border-top: 0 !important; border-right: 0 !important;">Description</th>
+              <th style="width: 165px; border-top: 0 !important; border-right: 0 !important;">Size</th>
+              <th style="width: 100px; border-top: 0 !important; border-right: 0 !important;">Material</th>
+              <th style="border-top: 0 !important; width: 60px; border-right: 0 !important;">QTY</th>
+              <th style="width: 130px; border-top: 0 !important; border-right: 0 !important;">Unit Price</th>
+              <th style="width: 130px; border-right: 0 !important; border-top: 0 !important;">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-right: 0 !important; border-top: 0 !important; text-align: center; border-left: 0 !important;"></td>
+              <td style="border-right: 0 !important; border-top: 0 !important;">
+                <p style="display: grid; margin-top: 0; margin-bottom: .5em;" class="nothing input-field adm-title-product-quo-text">Input Title Quotation</p>
+              </td>
+              <td style="border-right: 0 !important; border-top: 0 !important;"></td>
+              <td style="border-right: 0 !important; border-top: 0 !important; text-align: center;"></td>
+              <td style="border-right: 0 !important; border-top: 0 !important; text-align: center;"></td>
+              <td style="border-right: 0 !important; border-top: 0 !important; text-align: center;"></td>
+              <td style="border-top: 0 !important; text-align: center; border-right: 0 !important;"></td>
+            </tr>
+          </tbody>
+          <tbody class="product-list-quo-print product-lists-quo-preview" id="product-lists-quo-preview"></tbody>
+          <tbody class="note-quo-print" style="height: 100% !important; display: none;">
+            <tr>
+              <td style="border-top: 0 !important; border-right: 0 !important; text-align: center; border-left: 0 !important;"></td>
+              <td style="border-top: 0 !important; border-right: 0 !important;">
+                <p style="display: grid;" class="nothing input-field adm-note-quo-text">Input Note</p>
+              </td>
+              <td style="border-top: 0 !important; border-right: 0 !important;"></td>
+              <td style="border-top: 0 !important; border-right: 0 !important; text-align: center;"></td>
+              <td style="border-top: 0 !important; border-right: 0 !important; text-align: center;"></td>
+              <td style="border-top: 0 !important; border-right: 0 !important; text-align: center;"></td>
+              <td style="border-top: 0 !important; text-align: center; border-right: 0 !important;"></td>
+            </tr>
+          </tbody>
+          <tfoot class="header-info" style="display: none;">
+            <tr>
+              <td colspan="5" style="border: 0 !important;">Date of Offer : <span class="nothing input-field adm-quo-date-text">Set Quotation Date</span></td>
+              <td style="text-align: center; border-bottom: 0 !important; border-right: 0 !important; border-top: 0 !important;">Sub Total</td>
+              <td class="quo-product-sub-amount-preview" style="text-align: right; border-right: 0 !important; border-bottom: 0 !important; border-top: 0 !important"></td>
+            </tr>
+            <tr>
+              <td colspan="5" style="border: 0 !important;">Quotation due date :<span class="nothing input-field adm-quo-due-text">Set Quotation Due Date</span></td>
+              <td style="text-align: center; border-right: 0 !important;"><span class="nothing input-field adm-discount-quo-text ">Input Discount</span></td>
+              <td class="adm-discount-text-value" style="text-align: right; border-right: 0 !important;"></td>
+            </tr>
+            <tr>
+              <td colspan="5" style="border: 0 !important;">Offer Validity : <b class="offer-valid-quotation"></b></td>
+              <td style="text-align: center; border-bottom: 0 !important; border-right: 0 !important; "><span class="nothing input-field adm-ppn-text">Input SVAT</span></td>
+              <td class="adm-ppn-text-value" style="text-align: right; border-right: 0 !important; border-bottom: 0 !important;"></td>
+            </tr>
+            <tr>
+              <td colspan="5" style="border-top: 0 !important; border-left: 0 !important; border-right: 0 !important;">Estimated Delivery Time : <i class="adm-delivery-quo-text"></i><span style="color: red;"></span></td>
+              <td style="text-align: center; border-right: 0 !important; border-bottom: 0 !important"><span class="nothing input-field adm-pph-text">Input PPH</span></td>
+              <td class="adm-pph-text-value" style="text-align: right; border-right: 0 !important; border-bottom: 0 !important"></td>
+            </tr>
+            <tr>
+              <td colspan="5" style="border-top: 0 !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; border-top: 0 !important; "></td>
+              <td style="text-align: center; border-bottom: 0 !important; border-top: 0 !important; border-right: 0 !important;">Total</td>
+              <td class="quo-product-total-amount-preview" style="text-align: right; border-right: 0 !important; border-bottom: 0 !important; border-top: 0 !important;"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+      <table style="display: none;" class="wrap-ttd-print">
+        <thead>
+          <tr>
+            <th style="border-bottom: 0 !important; width: 190px; border-right: 0 !important;">Approved :</th>
+            <th style="border-bottom: 0 !important; width: 190px; border-right: 0 !important;">Check:</th>
+            <th style="border-bottom: 0 !important; width: 190px; border-right: 0 !important;">Made :</th>
+            <th style="border-bottom: 0 !important; width: 135px;">Confirm:</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th style="width: 190px; height: 50px; border-bottom: 0 !important; border-right: 0 !important;"></th>
+            <th style="width: 190px; height: 50px; border-bottom: 0 !important; border-right: 0 !important;"></th>
+            <th style="width: 190px; height: 50px; border-bottom: 0 !important; border-right: 0 !important;"></th>
+            <th rowspan="3" style="height: 50px; border-bottom: 0 !important;"></th>
+          </tr>
+          <tr>
+            <th style="width: 190px; border-bottom: 0 !important; border-top: 0 !important; border-right: 0 !important;"><span class="nothing input-field adm-approve-quo-text">Input PIC</span></th>
+            <th style="width: 190px; border-bottom: 0 !important; border-top: 0 !important; border-right: 0 !important;"><span class="nothing input-field adm-check-quo-text">Input PIC</span></th>
+            <th style="width: 190px; border-bottom: 0 !important; border-top: 0 !important; border-right: 0 !important;"><span class="nothing input-field adm-made-quo-text">Input PIC</span></th>
+          </tr>
+          <tr>
+            <th style="width: 190px; border-top: 0 !important; border-bottom: 0 !important; border-right: 0 !important;"><span class="nothing input-field adm-approve-pos-quo-text" >Input PIC Position</span></th>
+            <th style="width: 190px; border-top: 0 !important; border-bottom: 0 !important; border-right: 0 !important;"><span class="nothing input-field adm-check-pos-quo-text" >Input PIC Position</span></th>
+            <th style="width: 190px; border-top: 0 !important; border-bottom: 0 !important; border-right: 0 !important;"><span class="nothing input-field adm-made-pos-quo-text" >Input PIC Position</span></th>
+          </tr>
+          <tr>
+            <td colspan="4" style="text-align: right;">Informasi Lebih lanjut bisa menghubungi Ahmad Hp 089522520543</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+</section>
+
+<!-- PLACEHOLDER FOR PRODUCT LIST IN PREVIEW QUOTATION --ir -->
+<div class="prod-quo-box-preview" id="product-quotation-field-preview">
+  <span class="quo-product-no-preview" style="text-align: center; border-top: 0 !important; border-left: 0 !important; padding: 4px 2px;  overflow-wrap: anywhere; border-right: 0 !important;">1</span>
+  <span class="quo-product-name-preview" style="border-top: 0 !important; padding: 4px 2px; overflow-wrap: anywhere; border-right: 0 !important;">5000122608_SLIDE CORE PIN C1D2 CYB D31E COAT TIALN (material dac-magic change to skd61)</span>
+  <span class="quo-product-size-preview" style="border-top: 0 !important; padding: 4px 2px; overflow-wrap: anywhere; border-right: 0 !important;">Dia. 46x322.82</span>
+  <span class="quo-product-material-preview" style="text-align: center; border-top: 0 !important; padding: 4px 2px; overflow-wrap: anywhere; border-right: 0 !important;">SKD61</span>
+  <span class="quo-product-qty-preview" style="text-align: center; border-top: 0 !important; padding: 4px 2px; border-right: 0 !important;">1</span>
+  <span class="quo-product-price-preview" style="text-align: center; border-top: 0 !important; text-align: right; border-right: 0 !important;" > Rp6,180,000</span>
+  <span class="quo-product-amount-preview" style="text-align: center; border-top: 0 !important; border-right: 0 !important; padding: 4px 2px; text-align: right;"> Rp6,180,000</span>
+</div>
+
+<!-- Print Excel Table -->
+<div style="display: none;" class="no-border-bg tableScroll clone-tb-print" id="wrap-tabel-print">
+  <table class="no-border-bg" id="table-quotation-report-print" style="border-collapse: collapse; width: 100%; border: 0;">
+    <thead></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+</div>

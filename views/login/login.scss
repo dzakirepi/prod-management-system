@@ -1,0 +1,220 @@
+@font-face {
+  font-family: 'Poppins';
+  src: url(../../assets/font/Poppins/Poppins-Regular.ttf);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  margin: 0;
+  padding: 0;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    border-radius: 10px;
+    cursor: pointer;
+    border: unset;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+.swal2-popup {
+  margin-left: 70% !important;
+  margin-top: 22em !important;
+}
+
+#main-login {
+  height: 100vh;
+  position: relative;
+  background: rgba(14, 24, 47, 0.95);
+  &::before {
+    content: '';
+    background-image: url(../../assets/images/team-work.jpg);
+    background-size: cover;
+    position: absolute;
+    top: -45em;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    z-index: -3;
+  }
+  &::after {
+    content: '';
+    height: 100vh;
+    background-image: url(../../assets/images/patreon-bg.svg);
+    background-color: var(--main-clr-wht-1);
+    background-size: cover;
+    background-position: top;
+    width: 300px;
+    z-index: 2;
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-left: auto;
+  }
+
+  display: grid;
+  grid-template-rows: max-content 1fr;
+  grid-template-columns: 1fr max-content;
+  grid-template-areas:
+    'icon icon'
+    'field img';
+
+  #login-icon{
+    grid-area: icon;
+    display: flex;
+    gap: 3em;
+    height: 80px;
+    padding: 1em;
+    z-index: 10;
+    justify-content: space-between;
+    img{
+      height: 80px;
+      margin: auto 0px;
+      &:last-child{
+        height: 80px;
+        margin-right: 3.5em;
+      }
+    }
+  }
+  #login-field {
+    grid-area: field;
+    margin: auto;
+    margin-left: 7em;
+    display: grid;
+    gap: 1em;
+    #title-form {
+      display: grid;
+      span {
+        font-size: 2em;
+        color: var(--main-clr-third);
+        font-weight: bolder;
+        margin-top: 0.5em;
+      }
+      h2,
+      h5 {
+        font-size: 5em;
+        margin: 0px;
+        margin-bottom: -0.3em;
+        color: var(--main-clr-wht-1);
+        line-height: 1.5em;
+      }
+      h5 {
+        font-size: 1.5em;
+      }
+    }
+    #login-section {
+      display: grid;
+      gap: 1em;
+      width: 60%;
+
+      .form-input {
+        display: grid;
+        gap: 0.5em;
+        background: var(--main-clr-secondary);
+        padding: 0.5em 1em;
+        border-left: 0.3em solid transparent;
+        cursor: pointer !important;
+        width: calc(100% + 5em);
+        &:hover,
+        &:focus,
+        &:focus-within {
+          text-shadow: var(--main-neon-wht-medium);
+          border-left: 0.3em solid var(--main-clr-wht-1);
+        }
+        label,
+        input {
+          cursor: pointer !important;
+          color: var(--main-clr-wht-1);
+          background: transparent !important;
+          border: 0px !important;
+          font-size: var(--font-size-normal);
+          padding: 0px;
+          &:focus,
+          &:focus-visible {
+            outline: none;
+            outline-color: transparent !important;
+          }
+        }
+        label {
+          font-size: var(--font-size-small);
+        }
+      }
+
+      #button-login-section {
+        display: flex;
+        gap: 1em;
+        #btn-login,
+        #btn-login-guest {
+          border: unset;
+          cursor: pointer;
+          min-width: 400px;
+          background: var(--main-clr-blk-3);
+          padding: 0.7rem;
+          border-radius: 5px;
+          color: var(--main-clr-wht-1);
+          font-size: var(--font-size-medium);
+          transition: 0.3s;
+          text-align: center;
+          &:hover,
+          &:focus,
+          &:focus-within {
+            outline: none;
+            background: var(--main-clr-primary);
+            box-shadow: var(--bj-neon-wht-medium);
+          }
+        }
+        #btn-login-guest {
+          background: var(--mtb-clr-blu-3);
+          &:hover {
+            background: var(--mtb-clr-blu-2);
+          }
+        }
+      }
+    }
+  }
+  #login-img {
+    grid-area: img;
+    background: var(--main-clr-blk-1);
+    height: max-content;
+    margin: auto;
+    height: 50%;
+    z-index: 3;
+    display: flex;
+    border-left: 0.5em solid var(--main-clr-wht-1);
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: var(--main-clr-primary);
+      top: -3em;
+      left: -3.5em;
+      z-index: 2;
+    }
+    img {
+      margin: auto;
+      margin-bottom: 1em;
+      width: 20em;
+      padding: 0px 7em;
+      left: 0em;
+      position: relative;
+    }
+  }
+}

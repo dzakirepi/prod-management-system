@@ -1,0 +1,149 @@
+.content-wrap{
+  display: grid;
+  grid-template-rows: repeat(3, max-content);
+  overflow: auto;
+  max-height: 95vh;
+  #filter-file-gallery{
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 5px solid var(--jr-clr-blu-light-2);
+    padding: .5em;
+    position: sticky;
+    top: 0;
+    background: var(--jr-clr-blu-1);
+    #title-branch{
+      font-size: var(--font-size-medium);
+      font-weight: bolder;
+      margin: auto 0px;
+      margin-left: .5em;
+    }
+    .basic-flex{
+      margin-left: auto;
+    }
+    .search-input{
+      border-radius: 6px;
+      background: var(--jr-clr-blu-2);
+      border: .2em solid var(--jr-clr-blu-light-2);
+      width: 20em;
+      input{
+        padding: 0px;
+        border: 0;
+        background: transparent;
+        color: var(--jr-clr-wht-1);
+        font-size: 1em;
+      }
+      i{
+        margin: auto .5em;
+        color: var(--jr-clr-blu-light-2);
+        font-size: 1em;
+      }
+    }
+    
+    #gallery-layout{
+      gap: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      border: .2em solid var(--jr-clr-blu-light-2);
+      .gallery-layout-opt{
+        width: 3em;
+        height: 2em;
+        border-radius: 0px;
+        background: transparent;
+        &:hover{
+          background: var(--jr-clr-blu-light-2);
+        }
+        i{
+          color: var(--jr-clr-wht-1);
+          font-size: 1.5em;
+        }
+      }
+      .active{
+        background: var(--jr-clr-blu-light-2);
+      }
+    }
+  }
+
+  .gallery-section{
+    margin: 1em;
+    margin-bottom: .5em;
+    padding-bottom: 1em;
+    border-bottom: .3em solid var(--jr-clr-gry-2);
+    .head-tite-menu{
+      font-size: 1.5em;
+      padding-left: .5em;
+    }
+    .content-all-files, .content-all-folder, .content-all-category{
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .content-all-files{
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .content-all-folder, .content-all-category{
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  #gallery-folder{
+    .content-all-folder{
+      .hovered{
+        .gallery-box{
+          background: var(--jr-clr-blu-light-2) !important;
+          border: 4px solid var(--jr-clr-blu-light-1);
+        }
+      }
+      .dragging{
+        .gallery-box{
+          opacity: 0.5;
+        }
+      }
+    }
+    .content-files-folder{
+      margin-top: 2rem;
+    }
+  }
+}
+
+// LAYOUT FOR LISTS LAYOUT --ir
+#content-dashboard.list{
+  .gallery-section{
+    padding-bottom: 1em;
+    border-bottom: unset;
+  }
+  .content-box{
+    grid-template-columns: repeat(1, 1fr);
+    gap: 0px;
+    .gallery-box{
+      background: transparent;
+      padding: .5em;
+      border-radius: 0px;
+      border-bottom: .1em solid var(--jr-clr-wht-2);
+      grid-template-columns: max-content 20% auto auto auto auto;
+      grid-template-areas:
+        "icon-menu title-menu total-files last-update last-update-by right-icon";
+      .last-update, .last-update-by{
+        display: block;
+      }
+      .icon-menu{
+        padding: .3em;
+        border-radius: .3em;
+      }
+      span,label, .right-icon{
+        font-size: .7em;
+      }
+      .title-menu{
+        font-size: .8em;
+      }
+      i, img{
+        font-size: 1em;
+        width: unset;
+      }
+      &:hover{
+        background: var(--jr-clr-blu-light-1);
+        box-shadow: unset;
+      }
+    }
+  } 
+}
+

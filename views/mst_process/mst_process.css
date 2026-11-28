@@ -1,0 +1,73 @@
+body .content-wrap {
+  display: grid;
+  grid-template-rows: max-content;
+  gap: 2em;
+}
+body .content-wrap .layout-process.active {
+  background: var(--cpi-clr-org-1);
+}
+body .content-wrap #process-layout-section #table-process-section {
+  display: block;
+  max-height: 90vh;
+}
+body .content-wrap #process-layout-section #grid-process {
+  display: none;
+  padding: 1em;
+}
+body .content-wrap #process-layout-section #grid-process .process-box {
+  display: grid;
+  padding: 1em 1.5em;
+  background: var(--cpi-clr-blu-1);
+  border-radius: 1em;
+  gap: 0.5em;
+}
+body .content-wrap #process-layout-section #grid-process .process-box:hover {
+  background: var(--cpi-clr-org-1);
+}
+body .content-wrap #process-layout-section #grid-process .process-box span {
+  text-align: left;
+  margin-bottom: auto;
+  font-weight: bolder;
+  font-size: var(--font-size-medium);
+  display: flex;
+  gap: 0.5em;
+}
+body .content-wrap #process-layout-section #grid-process .process-box span:first-child {
+  font-size: var(--font-size-large);
+  margin-top: auto;
+  font-weight: unset;
+}
+body .content-wrap #process-layout-section.grid #table-process-section {
+  display: none;
+}
+body .content-wrap #process-layout-section.grid #grid-process {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  overflow: auto;
+  max-height: 90vh;
+}
+body .content-wrap .table-container {
+  width: 100%;
+  padding-top: 0px;
+}
+body .content-wrap .table-container .head-process_id, body .content-wrap .table-container .col-process_id {
+  min-width: 30px !important;
+  text-align: center;
+}
+body .content-wrap .table-container .head-process_name, body .content-wrap .table-container .col-process_name, body .content-wrap .table-container .head-process_alias, body .content-wrap .table-container .col-process_alias {
+  min-width: 500px;
+  text-align: left;
+}
+body .content-wrap .table-container .dataTables_wrapper .dataTables_scrollBody {
+  overflow: auto;
+}
+
+@media screen and (max-device-width: 1500px) {
+  body #doContent .content-wrap {
+    height: calc(100vh - 15em) !important;
+  }
+}
+body.white-mode .zoomContent span {
+  color: var(--cpi-clr-wht-1) !important;
+}/*# sourceMappingURL=mst_process.css.map */

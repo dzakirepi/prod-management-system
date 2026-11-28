@@ -1,0 +1,168 @@
+.content-wrap{
+  display: grid;
+  gap: 1em;
+  grid-template-rows: max-content max-content max-content max-content;
+  table{
+    border-collapse: collapse !important;
+  }
+  #filter-sales-report{
+    display: flex;
+    gap: .5em;
+    padding-bottom: .5em;
+    border-bottom: .1em solid var(--cpi-clr-wht-1);
+    padding: 1em 2em;
+    #filter-sales-title{
+      margin: auto 0px;
+      font-size: var(--font-size-large);
+    }
+
+    .wrap-btn-print{
+      border-left: 3px solid var(--cpi-clr-wht-1);
+      padding-left: 0.5rem;
+      display: grid;
+      #print-sales-report{
+        background: var(--cpi-clr-blu-1);
+        font-weight: bold;
+      }
+    }
+  }
+
+  #sales-report-table-container{
+    width: auto;
+    overflow: auto;
+    height: 65em;
+    #sales-report-table{
+      thead{
+        th[data-col=title]{
+          min-width: 100px;
+          text-align: left;
+        }
+        th[data-col=title-key]{
+          min-width: 50px;
+          text-align: center;
+        }
+      }
+      tbody{
+        td[data-col=title]{
+          min-width: 100px;
+          text-align: left;
+        }
+        td[data-col=title-key]{
+          min-width: 50px;
+          text-align: center;
+        }
+        td{
+          border: .05em solid var(--cpi-clr-wht-1) !important;
+        }
+        tr.even{
+          filter: contrast(70%) !important;
+        }
+        td[data-col=title-key], td[data-col=title]{
+          border-bottom: .4em solid var(--cpi-clr-wht-1) !important;
+        }
+        .total-order-category.qty, .col-value[data-col="qty"]{
+          border-bottom: .4em solid var(--cpi-clr-wht-1) !important;
+        }
+        tr{
+          td.filled{
+            font-weight: bolder;
+          }
+          td{
+            &:hover{
+              background: var(--cpi-clr-blu-1) !important;
+            }
+          }
+          .col-value{
+            text-align: center;
+            min-width: 100px;
+          }
+          .total-order-category{
+            min-width: 70px;
+          }
+        }
+      }
+    }
+  }
+}
+
+body.white-theme{
+  .content-wrap{
+    #sales-report-table-container{
+      #sales-report-table{
+        tbody, thead{
+          td,th{
+            border: 1px solid var(--cpi-clr-blk-3) !important;
+          }
+          .total-order-category.qty, .col-value[data-col="qty"]{
+            border-bottom: 1px solid var(--cpi-clr-blk-3) !important;
+          }
+        }
+      }
+    }
+  }
+} 
+
+#doModal{
+  #modal-filter-process{
+    width: 24% !important;
+    .modal-content{
+      display: grid;
+      gap: .5em;
+      #filter-process-info{
+        display: flex;
+        padding-bottom: .5em;
+        border-bottom: .2em solid var(--doit-clr-blk-1);
+        span{
+          margin: auto 0px;
+          margin-right: auto;
+          font-size: var(--font-size-large);
+        }
+        input{
+          width: 200px;
+          padding: .5em 1em;
+          background: var(--doit-clr-wht-3);
+          color: var(--doit-clr-wht-1) !important;
+          border-radius: .5em;
+          &::placeholder{
+            color: var(--doit-clr-wht-2) !important;
+          }
+        }
+      }
+      #filter-process-lists{
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5em;
+        overflow: auto;
+        max-height: 60vh;
+        button.active{
+          background: var(--doit-clr-blu-3);
+        }
+        button{
+          display: flex;
+          gap: .5em;
+          span, b{
+            color: var(--doit-clr-wht-1) !important;
+          }
+          span{
+            margin: auto 0px;
+          }
+          b{
+            font-size:large;
+            font-weight: bolder;
+          }
+          flex: 1 1 auto;
+          padding: .5em 1em;
+          border-radius: .5em;
+        }
+      }
+      #filter-process-lists-no-data{
+        display: none;
+        height: 300px;
+        span{
+          color: var(--doit-clr-wht-1) !important;
+          margin-left: -15%;
+        }
+      }
+    }
+  }
+}

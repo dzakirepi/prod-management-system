@@ -1,0 +1,48 @@
+<section class="content-wrap">
+  <div class="table-container">
+    <section class="table-crud-button" id="table-process-crud">
+      <span class="title-table">Process Lists</span>
+      <button class="button-set layout-process" id="layout-process-grid" value="grid"><i class="fas fa-th"></i> Grid</button>
+      <button class="button-set layout-process active" id="layout-process-table" value="table"><i class="fas fa-table"></i> Table</button>
+      <button id="add-process" onclick="updateProcessModal('add')"><i class="fa fa-plus-square"></i> Add</button>
+      <button id="update-process" onclick="updateProcessModal('update')"><i class="fas fa-pencil-alt"></i> Update</button>
+      <button class="delete-button" id="delete-process" onclick="deleteProcess()"><i class="fa fa-trash"></i> Delete</button>
+    </section>
+    <div id="process-layout-section">
+      <div id="table-process-section" class="table-container">
+        <table id="table-process">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="grid-process"></div>
+    </div>
+  </div>
+</section>
+
+<section class="modal modal-sm modal-master" id="modal-update-process">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <div class="modal-master-info" id="process-update-info" style="display: flex;">
+      <h2>Add Process</h2>
+      <div class="form-input basic-flex-reverse">
+        <label>Process Code : </label>
+        <input id="process-id-field">
+      </div>
+      <div class="form-input basic-flex-reverse">
+        <label>Process Name : </label>
+        <input id="process-name-field">
+      </div>
+      <div class="form-input basic-flex-reverse">
+        <label>Process Alias : </label>
+        <input id="process-alias-field">
+      </div>
+    </div>
+  </section>
+  <section class="modal-foot">
+    <button class="update" id="update-process-act" onclick="updateProcess('update')" ><i class="fas fa-pencil-alt"></i> Update Process</button>
+    <button class="add" id="add-process-act" onclick="updateProcess('add')" ><i class="fa fa-plus"></i> Add Process</button>
+  </section>
+</section>

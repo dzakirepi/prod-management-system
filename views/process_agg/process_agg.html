@@ -1,0 +1,50 @@
+<section class="content-wrap">
+  <section id="filter-sales-report">
+    <label id="filter-sales-title">Hasil Penjualan : </label>
+    <div class="form-input basic-flex">
+      <input type="month" id="sales-report-period">
+    </div>
+    <button class="button-set" id="set-filter-process"><i class="fas fa-cogs"></i> Filter Process</button>
+    <!-- <button class="button-set" id="set-sales-report"><i class="fa fa-search"></i> Set</button> -->
+    <section class="wrap-btn-print">
+      <button class="button-set" id="print-sales-report"  onclick="ExcelReportSales('sales-report-table')"><i class="fa fa-print"></i> Print Report</button>
+    </section>
+  </section>
+  <section id="sales-report-table-container">
+    <table id="sales-report-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</section>
+
+<!-- Print Excel Table -->
+<div style="display: none;" class="no-border-bg tableScroll clone-tb-print" id="wrap-tabel-print">
+  <table class="no-border-bg" id="table-sales-report-print" style="border-collapse: collapse; width: 100%; border: 0;">
+    <thead></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+</div>
+
+<section class="modal modal-md" id="modal-filter-process">
+  <section class="modal-head">
+    <button  class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section id="filter-process-info">
+      <!-- <span>Select atleast 1 process to filter</span> -->
+      <button class="button-set process-filter-act" value="select-all">Select All</button>
+      <button class="button-set process-filter-act" value="unselect-all">Unselect All</button>
+      <button class="button-set" id="set-sales-report"><i class="fa fa-search"></i> Set</button>
+      <input style="display: none;" id="search-process-field" type="text" placeholder="Search Process">
+    </section>
+    <section id="filter-process-lists"></section>
+    <section id="filter-process-lists-no-data" class="no-data-section">
+      <span>There is no process you are looking for</span>
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button style="display: none;" class="update" id="filter-process-button" onclick="filterProcessAgg()"><i class="fa fa-magnifier"></i> Filter</button>
+  </section>
+</section>

@@ -1,0 +1,57 @@
+<section class="content-wrap">
+  <div class="table-container">
+    <section class="table-crud-button" id="table-shipping-crud">
+      <div id="status-opt-section">
+        <button data-value="delivery" class="button-set status-opt-shipping delivery">Ready for delivery</button>
+        <button data-value="completed" class="button-set status-opt-shipping completed">Complete</button>
+      </div>
+      <div class="form-input basic-flex">
+        <label>Start Date : </label>
+        <input type="date" id="start-date-shipping">
+      </div>
+      <div class="form-input basic-flex">
+        <label>End Date : </label>
+        <input type="date" id="end-date-shipping">
+      </div>
+      <button class="button-set" id="set-period-shipping"><i class="fa fa-search"></i> Filter</button>
+      <div id="delivery-shipping-section">
+        <input style="display: none;" type="date" id="delivery-shipping-date">
+        <button style="display: none;" class="shipping-delivery-act button-set" value="delivery" id="set-delivery"><i class="fa fa-truck"></i> Set Delivery</button>
+        <button class="shipping-delivery-act button-set" value="completed" id="complete-delivery"><i class="fa fa-check"></i> Complete</button>
+      </div>
+      <button value="preview" class="button-set" id="preview-print-shipping" onclick="printPdfShippingPreview(this)"><i class="fa fa-print"></i> Print Label</button>
+    </section>
+    <section class="zoomContent section-no-data" id="shipping-lists-no-data">
+      <span>There are no order ready to deliver or complete yet.</span>
+    </section>
+    <div class="table-container" id="table-shipping-section">
+      <table id="table-shipping">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  
+</section>
+
+<!-- PREVIEW PRINT -->
+<section class="modal" id="modal-print-preview" style="height: 95% !important;max-height: 100% !important;display:none; width: fit-content;">
+  <section class="modal-head">
+    <button id="header-modal-print-preview" class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section style="padding: 0; margin: 0; overflow-y: scroll !important;" class="modal-content">
+    <section class="header-print-preview">
+      <span >Print Label Shipping Management</span>
+      <button value="editPdf" onclick="printPdfShippingPreview(this)" class="btn-edit"><i class="bi bi-pencil-square"></i> Edit Label</button>
+      <button value="proceedPdf" onclick="printPdfShippingPreview(this)" class="btn-proceed"><i class="bi bi-send-check"></i> Proceed</button>
+      <button value="generatePdf" onclick="printPdfShippingPreview(this)" class="btn-print"><i class="fa fa-print"></i> Print PDF</button>
+    </section>
+    <section style="">
+      <section id="preview-print-content" class="print-content">
+        <section style="background: white;" class="wrap-drawing-print">
+          <section id="report-print-temp"></section>
+        </section>
+      </section>
+    </section>
+  </section>
+</section>

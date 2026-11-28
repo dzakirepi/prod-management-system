@@ -1,0 +1,133 @@
+.content-wrap {
+  display: grid;
+  grid-template-rows: repeat(3, max-content);
+  overflow: auto;
+  max-height: 95vh;
+}
+.content-wrap #filter-file-gallery {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 5px solid var(--jr-clr-blu-light-2);
+  padding: 0.5em;
+  position: sticky;
+  top: 0;
+  background: var(--jr-clr-blu-1);
+}
+.content-wrap #filter-file-gallery #title-branch {
+  font-size: var(--font-size-medium);
+  font-weight: bolder;
+  margin: auto 0px;
+  margin-left: 0.5em;
+}
+.content-wrap #filter-file-gallery .basic-flex {
+  margin-left: auto;
+}
+.content-wrap #filter-file-gallery .search-input {
+  border-radius: 6px;
+  background: var(--jr-clr-blu-2);
+  border: 0.2em solid var(--jr-clr-blu-light-2);
+  width: 20em;
+}
+.content-wrap #filter-file-gallery .search-input input {
+  padding: 0px;
+  border: 0;
+  background: transparent;
+  color: var(--jr-clr-wht-1);
+  font-size: 1em;
+}
+.content-wrap #filter-file-gallery .search-input i {
+  margin: auto 0.5em;
+  color: var(--jr-clr-blu-light-2);
+  font-size: 1em;
+}
+.content-wrap #filter-file-gallery #gallery-layout {
+  gap: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 0.2em solid var(--jr-clr-blu-light-2);
+}
+.content-wrap #filter-file-gallery #gallery-layout .gallery-layout-opt {
+  width: 3em;
+  height: 2em;
+  border-radius: 0px;
+  background: transparent;
+}
+.content-wrap #filter-file-gallery #gallery-layout .gallery-layout-opt:hover {
+  background: var(--jr-clr-blu-light-2);
+}
+.content-wrap #filter-file-gallery #gallery-layout .gallery-layout-opt i {
+  color: var(--jr-clr-wht-1);
+  font-size: 1.5em;
+}
+.content-wrap #filter-file-gallery #gallery-layout .active {
+  background: var(--jr-clr-blu-light-2);
+}
+.content-wrap .gallery-section {
+  margin: 1em;
+  margin-bottom: 0.5em;
+  padding-bottom: 1em;
+  border-bottom: 0.3em solid var(--jr-clr-gry-2);
+}
+.content-wrap .gallery-section .head-tite-menu {
+  font-size: 1.5em;
+  padding-left: 0.5em;
+}
+.content-wrap .gallery-section .content-all-files, .content-wrap .gallery-section .content-all-folder, .content-wrap .gallery-section .content-all-category {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.content-wrap .gallery-section .content-all-files {
+  grid-template-columns: repeat(3, 1fr);
+}
+.content-wrap .gallery-section .content-all-folder, .content-wrap .gallery-section .content-all-category {
+  grid-template-columns: repeat(4, 1fr);
+}
+.content-wrap #gallery-folder .content-all-folder .hovered .gallery-box {
+  background: var(--jr-clr-blu-light-2) !important;
+  border: 4px solid var(--jr-clr-blu-light-1);
+}
+.content-wrap #gallery-folder .content-all-folder .dragging .gallery-box {
+  opacity: 0.5;
+}
+.content-wrap #gallery-folder .content-files-folder {
+  margin-top: 2rem;
+}
+
+#content-dashboard.list .gallery-section {
+  padding-bottom: 1em;
+  border-bottom: unset;
+}
+#content-dashboard.list .content-box {
+  grid-template-columns: repeat(1, 1fr);
+  gap: 0px;
+}
+#content-dashboard.list .content-box .gallery-box {
+  background: transparent;
+  padding: 0.5em;
+  border-radius: 0px;
+  border-bottom: 0.1em solid var(--jr-clr-wht-2);
+  grid-template-columns: max-content 20% auto auto auto auto;
+  grid-template-areas: "icon-menu title-menu total-files last-update last-update-by right-icon";
+}
+#content-dashboard.list .content-box .gallery-box .last-update, #content-dashboard.list .content-box .gallery-box .last-update-by {
+  display: block;
+}
+#content-dashboard.list .content-box .gallery-box .icon-menu {
+  padding: 0.3em;
+  border-radius: 0.3em;
+}
+#content-dashboard.list .content-box .gallery-box span, #content-dashboard.list .content-box .gallery-box label, #content-dashboard.list .content-box .gallery-box .right-icon {
+  font-size: 0.7em;
+}
+#content-dashboard.list .content-box .gallery-box .title-menu {
+  font-size: 0.8em;
+}
+#content-dashboard.list .content-box .gallery-box i, #content-dashboard.list .content-box .gallery-box img {
+  font-size: 1em;
+  width: unset;
+}
+#content-dashboard.list .content-box .gallery-box:hover {
+  background: var(--jr-clr-blu-light-1);
+  box-shadow: unset;
+}/*# sourceMappingURL=dashboard.css.map */

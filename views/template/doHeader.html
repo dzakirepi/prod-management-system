@@ -1,0 +1,21 @@
+<div id="title-content-header"></div>
+<section id="header-toggle-buttons">
+  <!-- <button onclick="showHideSlideshowControls(this)" class="active header-toggle tooltip-inside dashboard-only" id="slideshow-opt"> <i class="far fa-newspaper"></i> <span class="tooltip-button">Slideshow Settings</span> </button> -->
+  <button onclick="changeTheme()" class="header-toggle tooltip-inside" id="change-theme-button"> <i class="fas fa-sun"></i> <span class="tooltip-button">White Theme</span> </button>
+  <button onclick="showSlidebar(this, this.value)" data-title="User Logs" value="log" class="header-toggle tooltip-inside" id="log-toggle"> <i class="fas fa-history"></i> <span class="tooltip-button">User Logs</span> </button>
+  <button onclick="showSlidebar(this, this.value)" data-title="Settings" value="setting" class="header-toggle tooltip-inside" id="all-settings"> <i class="fas fa-cog"></i> <span class="tooltip-button">Settings</span> </button>
+  <button onclick="openChangePass()" class="header-toggle tooltip-inside" id="change-pass-user"> <i class="fas fa-key"></i> <span class="tooltip-button">Change Password</span> </button>
+  <button onclick="window.open(urlToAssets + '/manual_book/Manual Book Production Monitoring System CPI.pdf')" class="header-toggle tooltip-inside" id="manual-book"> <i class="fas fa-book"></i> <span class="tooltip-button">Manual Book</span> </button>
+</section>
+<marquee id="broadcast-section">TEST</marquee>
+<div id="runtime-datetime">
+  <div id="runtime-date">
+    <span>Loading..</span>
+    <span>Loading..</span>
+  </div>
+  <span id="runtime-time">--:--:--</span>
+</div>
+<section id="title-logo">
+  <img src="../../assets/logo/logo_cpi.png" alt="">
+  <span>PT. Champion Precision Parts Indonesia</span>
+</section>

@@ -1,0 +1,482 @@
+<section class="content-wrap">
+  <div class="table-container">
+    <section class="table-crud-button" id="table-sales-crud">
+      <div id="status-opt-section">
+        <button data-value="open" class="button-set status-opt-order open">Open</button>
+        <button data-value="production" class="button-set status-opt-order production">Production</button>
+        <button data-value="delivery" class="button-set status-opt-order delivery">Delivery</button>
+        <button data-value="completed" class="button-set status-opt-order completed">Completed</button>
+      </div>
+      <div class="form-input basic-flex">
+        <label>Start Date : </label>
+        <input type="date" id="start-date-sales">
+      </div>
+      <div class="form-input basic-flex">
+        <label>End Date : </label>
+        <input type="date" id="end-date-sales">
+      </div>
+      <button class="button-set" id="set-period-order"><i class="fa fa-search"></i> Filter</button>
+      <button style="display: none;" class="button-set" id="view-sales" onclick="viewDrawingOrder('open')"><i class="fa fa-eye"></i> View</button>
+      <button class="button-set" id="add-sales" onclick="addOrderModal('add')"><i class="fa fa-plus-square"></i> Add</button>
+      <button class="button-set delete-button" id="delete-sales" onclick="deleteSales()"><i class="fa fa-times"></i> Cancel</button>
+      <button class="button-set" id="print-all-process" onclick="printPdfProcessPreview('basket')"><i class="fa fa-print"></i> Print Kotei</button>
+      <button class="button-set" id="print-excel" onclick="printExcelSalesList(this, 'table-sales')"><i class="fas fa-file-excel"></i> Print Excel</button>
+    </section>
+    <table id="table-sales">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <section class="zoomContent section-no-data" id="order-lists-no-data">
+    <span>Select order to view drawing detail.</span>
+  </section>
+
+  <section class="full-process" id="selected-detail-order">
+    <div id="header-order-info">
+      <div class="button-act">
+        <button class="button-set" id="cancel-sales" onclick="viewDrawingOrder('close')"><i class="fa fa-times"></i></button>
+        <button class="button-set" id="open-fullscreen" onclick="fullSectionDetail('full')"><i class="fas fa-expand"></i></button>
+        <button class="button-set" id="close-fullscreen" onclick="fullSectionDetail('minimize')"><i class="fas fa-compress"></i></button>
+      </div>
+      <abbr title="Show / Hide Detail Product"><button class="button-set" value="full-process" id="show-product-detail"><i class="far fa-newspaper"></i></button></abbr>
+      <button class="button-set button-update" onclick="updateOrderModal(this)" id="update-header-order"><i class="fa fa-pencil-alt"></i></button>
+      <button value="preview" class="button-set" id="preview-print-drawing" onclick="printPdfDrawingPreview(this)"><i class="fa fa-print"></i> Print Drawing</button>
+      <button value="preview" class="button-set" id="preview-print-process" onclick="printPdfProcessPreview(this)"><i class="fa fa-print"></i> Print Process</button>
+      <button id="status_order-info"></button>
+      <button id="job_number-info"></button>
+      <button id="new_job_number-info"></button>
+      <button id="customer_name-info"></button>
+      <div class="field-info" id="order_date-box">
+        <label for="">Order Date</label>
+        <span id="order_date-info"></span>
+      </div>
+      <div class="field-info" id="due_date-box">
+        <label for="">Due Date</label>
+        <span id="due_date-info"></span>
+      </div>
+      <div class="field-info" id="delivery_date-box">
+        <label for="">Delivery Date</label>
+        <span id="delivery_date-info"></span>
+      </div>
+      <div class="field-info" id="po_no-box">
+        <label for="">PO No / Job Name</label>
+        <span id="po_no-info"></span>
+      </div>
+      <div class="field-info" id="drawing_count-box">
+        <label for="">Total Drawing</label>
+        <span id="drawing_count-info"></span>
+      </div>
+    </div>
+
+    <section class="wrap-drawing-info" id="wrap-drawing-sales">
+      <section class="row-zoom-floor">
+        <div class="content-btn-zoom-floor">
+          <button id="zoom-floor-in" value="zoom-floor-in" onclick="setZoomBody(this.value)">
+            <i class="fa fa-lg fa-search-plus"></i>
+          </button>
+          <button id="zoom-floor-out" value="zoom-floor-out" onclick="setZoomBody(this.value)">
+            <i class="fa fa-lg fa-search-minus"></i>
+          </button>
+          <span style="font-weight: bold; color: black !important; font-size: 20px !important;" id="zoom-note"></span>
+        </div>
+      </section>
+      <section class="wrap-content-drawing">
+        <div class="add-zoom-content" id="drawing-section-info">
+          <img src="" alt="">
+        </div>
+      </section>
+    </section>
+    <div id="product-section-info">
+      <div id="product-header-box">
+        <abbr title="Edit Product"><button class="button-set button-update" onclick="updateProductModal(this)" id="update-product-order"><i class="fa fa-pencil-alt"></i></button></abbr>
+        <button id="drawing_id-info"></button>
+        <button id="reprocess_id-info"></button>
+        <button id="product_name-info"></button>
+        <button class="button-set" id="proceed-order"><i class="fa fa-paper-plane"></i> Proceed</button>
+        <div id="delivery-order-section">
+          <button class="button-set" id="delivery-order"><i class="fas fa-truck"></i> Set to Delivery</button>
+        </div>
+      </div>
+      <div id="product-info-box">
+        <div class="field-info" id="product_type-box">
+          <label for="">Product Type</label>
+          <span id="product_type-info"></span>
+        </div>
+        <div class="field-info" id="product_size-box">
+          <label for="">Product Size</label>
+          <span id="product_size-info"></span>
+        </div>
+        <div class="field-info" id="treatment-box">
+          <label for="">Treatment</label>
+          <span id="treatment-info"></span>
+        </div>
+        <div class="field-info" id="special_treatment-box">
+          <label for="">Special Treatment</label>
+          <span id="special_treatment-info"></span>
+        </div>
+        <div class="field-info" id="material-box">
+          <label for="">Material</label>
+          <span id="material-info"></span>
+        </div>
+        <div class="field-info" id="spec-box">
+          <label for="">Marking</label>
+          <span id="spec-info"></span>
+        </div>
+        <div class="field-info" id="qty-box">
+          <label for="">QTY</label>
+          <span id="qty-info"></span>
+        </div>
+        <div class="field-info" id="price-box">
+          <label for="">Price</label>
+          <span id="price-info"></span>
+        </div>
+        <div class="field-info" id="amount-box">
+          <label for="">Amount</label>
+          <span id="amount-info"></span>
+        </div>
+      </div>
+    </div>
+    <div id="process-section-info">
+      <div id="process-lists-title">
+        <label for="">Process Lists</label>
+        <div id="process-add-section">
+          <button class="button-set add-processes-toggle" value="close"><i class="fa fa-times"></i></button>
+          <button class="button-set" id="add-processes"><i class="fa fa-check"></i> Set Processes</button>
+        </div>
+        <button class="button-set" value="set" id="process-basket-print"><i class="fa fa-print"></i> Set to Print</button>
+        <button class="button-set add-processes-toggle" value="open" id="process-toggle-add"><i class="fa fa-cogs"></i> Modify Processes</button>
+        <button onclick="generatePrintProcess()" class="button-set" id="print-processes"><i class="fa fa-print"></i></button>
+      </div>
+      <section class="zoomContent section-no-data" id="process-lists-no-data">
+        <span>There are no process lists yet.</span>
+      </section>
+      <section id="process-lists-section">
+        <section id="process-lists-detail" ondragover="allowDrop(event)"></section>
+        <button class="button-set process-box" onclick="rowNewProcess()" id="process-box-add"><i class="fa fa-plus-circle"></i>Add Process</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- WRAP PRINT SECTION -->
+  <section id="report-print-temp"></section>
+  <section id="print-pdf-process"></section>
+</section>
+
+<section class="modal modal-lg modal-master" id="modal-add-order">
+  <section class="modal-head">
+    <button id="btn-close-order" class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section class="modal-master-info" id="sales-update-info" style="display: flex;">
+      <section id="title-job-number-section">
+        <h2 id="title-new-order">Add New Order</h2>
+        <button style="display: none;" class="button-set" id="upload-drawing"><i class="fa fa-upload"></i> Upload Drawing</button>
+        <button  style="display: none;"class="button-set" id="generate-header" onclick="generateHd()" ><i class="fas fa-vote-yea"></i> Generate Header</button>
+        <button class="button-set" id="job-number-order"></button>
+      </section>
+      <section id="header-info-order" class="select2-100">
+        <div class="form-input basic-flex-reverse">
+          <label>PO List : </label>
+          <select id="sales-po-no-field" onchange="getDataPo()"></select>
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Customer ID : </label>
+          <section style="display: none;">
+            <select id="sales-customer-field"></select>
+          </section>
+          <span id="sales-customer-name">Select Customer</span>
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Order Date : </label>
+          <input disabled type="date" id="sales-order-date-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Due Date : </label>
+          <input type="date" id="sales-due-date-field">
+        </div>
+      </section>
+      <section style="display: none;" class="zoomContent section-no-data" id="drawing-lists-no-data">
+        <span>Generate First Header.<br>
+        <input style="display: none;" type="file" accept="image/png, image/gif, image/jpeg" multiple="true" id="upload-drawing-field">    
+        </span>
+      </section>
+      
+      <section id="drawing-lists-section">
+        <label for="">Product List</label>
+        <button class="button-set" id="delete-drawing"><i class="fa fa-trash"></i> Delete Selected Drawing</button>
+        <div id="drawing-lists"></div>
+      </section>
+
+      <section  id="drawing-detail-section">
+        <section class="wrap-drawing-info">
+          <section class="row-zoom-floor">
+            <div class="content-btn-zoom-floor">
+              <button id="zoom-floor-in" value="zoom-floor-in" onclick="setZoomBody(this.value)">
+                <i class="fa fa-lg fa-search-plus"></i>
+              </button>
+              <button id="zoom-floor-out" value="zoom-floor-out" onclick="setZoomBody(this.value)">
+                <i class="fa fa-lg fa-search-minus"></i>
+              </button>
+              <span style="font-weight: bold; color: black !important; font-size: 20px !important;" id="zoom-note"></span>
+            </div>
+          </section>
+          <section class="wrap-content-drawing">
+            <div class="add-zoom-content" id="drawing-preview"></div>
+          </section>
+        </section>
+        <div id="drawing-detail-infos">
+          <div class="form-input basic-flex-reverse">
+            <label>Upload Drawing : </label>
+            <input id="upload-drawing-detail" type="file" accept="image/jpg, image/png">
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Product Name : </label>
+            <input id="sales-product-name-field">
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Product Type : </label>
+            <select id="sales-product-type-field"></select>
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Product Size : </label>
+            <input id="sales-product-size-field">
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Qty : </label>
+            <input type="number" id="sales-qty-field">
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Price : </label>
+            <input type="number" id="sales-price-field">
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Marking : </label>
+            <input id="sales-spec-field">
+          </div>
+          <div class="form-input basic-flex-reverse">
+            <label>Treatment : </label>
+            <div class="treatment-opt-section">
+              <button value="A" class="button-set treatment-opt">A : Pre-Harden</button>
+              <button value="H" class="button-set treatment-opt">H : Harden</button>
+              <button value="N" class="button-set treatment-opt">N : Nitriden</button>
+            </div>
+          </div>
+          <div class="sales-special-treatment-section form-input basic-flex-reverse">
+            <label>Special Treatment : </label>
+            <input id="sales-special-treatment-field">
+          </div>
+          <div class="sales-material-section form-input basic-flex-reverse">
+            <label>Material : </label>
+            <select id="sales-material-field"></select>
+          </div>
+        </div>
+      </section>
+      
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button class="add" id="add-sales-act" onclick="generateHd()"><i class="fa fa-plus"></i> Generate Header</button>
+  </section>
+</section>
+
+<section class="modal modal-md modal-master" id="modal-update-order">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section class="modal-master-info" id="order-update-info" style="display: flex;">
+      <section id="title-update-order-section">
+        <h2 id="title-update-order">Update Order</h2>
+        <button class="button-set" id="job-number-order-update"></button>
+      </section>
+
+      <section id="header-update-order" class="select2-100">
+        <div class="form-input basic-flex-reverse">
+          <label>PO No / Job Name : </label>
+          <input style="display: none" id="update-id-field">
+          <input id="update-po-no-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Customer ID : </label>
+          <select id="update-customer-field"></select>
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Order Date ( *Cannot be updated ) : </label>
+          <input disabled type="date" id="update-order-date-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Due Date : </label>
+          <input type="date" id="update-due-date-field">
+        </div>
+      </section>
+      
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button class="update" id="update-sales-act" onclick="updateOrder('update')" ><i class="fas fa-pencil-alt"></i> Update Sales</button>
+  </section>
+</section>
+
+<section class="modal modal-md modal-master" id="modal-update-product">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section class="modal-master-info" id="product-update-info" style="display: flex;">
+      <section id="title-update-product-section">
+        <h2 id="title-update-product">Update Product</h2>
+        <button class="button-set" id="job-number-order-product"></button>
+        <button class="button-set" id="drawing-id-order-product"></button>
+      </section>
+
+      <section id="header-update-order-product">
+      </section>
+
+      <section id="product-update-order">
+        <div class="product-name-section form-input basic-flex-reverse">
+          <label>Product Name : </label>
+          <input style="display: none;" id="update-id-drawing-order-field">
+          <input id="update-product-name-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Product Type : </label>
+          <select id="update-product-type-field"></select>
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Product Size : </label>
+          <input id="update-product-size-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Qty : </label>
+          <input type="number" id="update-qty-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Price : </label>
+          <input type="number" id="update-price-field">
+        </div>
+        <div class="form-input basic-flex-reverse">
+          <label>Marking : </label>
+          <input id="update-spec-field">
+        </div>
+        <div class="form-input basic-flex-reverse" id="treatment-opt-box-update">
+          <label>Treatment : </label>
+          <div class="treatment-opt-section-update">
+            <button value="A" class="button-set update-treatment-opt">A : Pre-Harden</button>
+            <button value="H" class="button-set update-treatment-opt">H : Harden</button>
+            <button value="N" class="button-set update-treatment-opt">N : Nitriden</button>
+          </div>
+        </div>
+        <div id="update-special-treatment-section" class="form-input basic-flex-reverse">
+          <label>Special Treatment : </label>
+          <input id="update-special-treatment-field">
+        </div>
+        <div id="update-material-section" class="form-input basic-flex-reverse">
+          <label>Material : </label>
+          <select id="update-material-field"></select>
+        </div>
+        <div id="update-reprocess-section" class="form-input basic-flex-reverse">
+          <label>Reprocess : </label>
+          <select id="update-reprocess-field">
+            <option value="false">False</option>
+            <option value="true">True</option>
+          </select>
+        </div>
+        <div id="update-reprocess-no-section" class="form-input basic-flex-reverse">
+          <label>Reprocess Number : </label>
+          <input id="update-reprocess-no-field">
+        </div>
+        <div id="update-reprocess-remark-section" class="form-input basic-flex-reverse">
+          <label>Reprocess Remark : </label>
+          <input id="update-reprocess-remark-field">
+        </div>
+        <div id="update-job-number-section" class="form-input basic-flex-reverse">
+          <label>New Job Number : </label>
+          <input id="update-job-number-field">
+        </div>
+        <input class="button-set" id="product-update-img-choose" type="file" accept="image/png, image/gif, image/jpeg">
+      </section>
+      
+      <section id="product-update-img">
+        <img src="" alt="">
+      </section>
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button class="update" id="update-product-act" onclick="updateProduct('update', false, '')" ><i class="fas fa-pencil-alt"></i> Update Product Info</button>
+    <button class="button-set" id="update-reprocess-act" onclick="updateReprocess('update')">Update Reprocess</button>
+  </section>
+</section>
+
+<section class="modal modal-md modal-master" id="modal-print-label-process">
+  <section class="modal-head">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section class="modal-content">
+    <section class="modal-master-info" id="label-process-info" style="display: flex;">
+      <section id="title-print-label-process">
+        <h2 id="title-print-label-process">Print Label Process Lists</h2>
+        <button class="button-set" id="job-number-label-process"></button>
+        <button value="select" class="button-set select-all-basket-lists"><i class="bi bi-check2-square"></i> Select All</button>
+        <button value="unselect" class="button-set select-all-basket-lists"><i class="bi bi-square"></i> Unselect All</button>
+        <button class="button-set" id="clear-basket-lists"><i class="fa fa-eraser"></i> Clear Lists</button>
+      </section>
+
+      <section id="header-print-label-process">
+      </section>
+
+      <span id="remark-print-label-process">*Select drawing id / product name you want to print.</span>
+
+      <section id="content-print-label-process">
+      </section>
+    </section>
+  </section>
+  <section class="modal-foot">
+    <button class="update" id="print-label-process-act" onclick="generatePrintProcess()" ><i class="fa fa-print"></i> Print Label Process</button>
+  </section>
+</section>
+
+<!-- PREVIEW PRINT -->
+<section class="modal" id="modal-print-preview" style="height: 95% !important;max-height: 100% !important;display:none; width: fit-content;">
+  <section class="modal-head">
+    <button id="header-modal-print-preview" class="modal-close" onclick="closeModal()">Close</button>
+  </section>
+  <section style="padding: 0; margin: 0; overflow-y: scroll !important;" class="modal-content">
+    <section class="header-print-preview">
+      <span id="header-text">Print Preview Drawing</span>
+      <section id="wrap-box-btn">
+        <button id="select-all-drawing" value="select" class="button-set selected-print-drawing"><i class="bi bi-check2-square"></i> Select All</button>
+        <button id="unselect-all-drawing" value="unselect" class="button-set selected-print-drawing"><i class="bi bi-square"></i> Unselect All</button>
+        <section id="rotation-drawing">
+          <button value="landscape" onclick="rotationDrawing(this, Math.PI/2)" class="button-set active"><i class="bi bi-card-image"></i> Landscape All</button>
+          <button value="potrait" onclick="rotationDrawing(this, Math.PI/-2)" class="button-set"> <i class="bi bi-file-earmark-image"></i> Portrait All</button>
+        </section>
+        <section id="pdf-style-drawing">
+          <button value="fit" onclick="printPdfDrawingPreview(this)" class="button-set active"><i class="bi bi-arrows-fullscreen"></i> Fit Print</button>
+          <button value="fill" onclick="printPdfDrawingPreview(this)" class="button-set"><i class="bi bi-arrows-fullscreen"></i> Fill Print</button>
+        </section>
+        <section id="pdf-barcode">
+          <button value="show" onclick="printPdfDrawingPreview(this)" class="button-set"><i class="bi bi-upc"></i> Show Barcode</button>
+          <button value="hide" onclick="printPdfDrawingPreview(this)" class="button-set active"><i class="bi bi-upc"></i> Hide Barcode</button>
+        </section>
+        <section id="process-info">
+          <button value="show-process" onclick="printPdfDrawingPreview(this)" class="button-set"><i class="bi bi-upc"></i> Show Process</button>
+          <button value="hide-process" onclick="printPdfDrawingPreview(this)" class="button-set active"><i class="bi bi-upc"></i> Hide Process</button>
+        </section>
+      </section>
+      <button value="generatePdf" onclick="printPdfDrawingPreview(this)" id="print-drawing-btn" class="btn-print"><i class="fa fa-print"></i> Print PDF</button>
+    </section>
+    <section style="zoom: 1.5;">
+      <section id="preview-print-content" class="print-content"></section>
+    </section>
+  </section>
+</section>
+
+<!-- Print Excel Table -->
+<div style="display: none;" class="no-border-bg tableScroll clone-tb-print" id="wrap-tabel-print">
+  <table class="no-border-bg" id="table-sales-list-print" style="border-collapse: collapse; width: 100%; border: 0;">
+    <thead></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+</div>

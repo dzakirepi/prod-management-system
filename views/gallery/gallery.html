@@ -1,0 +1,86 @@
+{{define "gallery"}}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery e-Library -- {{ .gallery }}</title>
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="../../assets/logo/favicon.ico">
+  <link rel="stylesheet" href="../../assets/css/doRoot.css">
+  <link rel="stylesheet" href="../../assets/css/doMainCss.css">
+  <link rel="stylesheet" href="../../assets/css/doCss.css">
+  <link rel="stylesheet" href="../../views/gallery/gallery.css">
+  <link rel="stylesheet" href="../../assets/plugins/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/plugins/boxicons-2-1-4/css/boxicons.min.css">
+  <script src="../../assets/js/jquery-3.6.0.min.js" type="text/javascript" ></script>
+  <script src="../../assets/plugins/sweetalert2/dist/sweetalert2.all.min.js" type="text/javascript" ></script>
+</head>
+<body>
+  <main id="doContent">
+    <section class="content-wrap">
+      <section id="gallery-header">
+        <img src="../../assets/icons/icon-jemari.png" alt="">
+        <div id="menu-header-lists">
+          <a class="menu-list"><button onclick="openELIB()" class="button-set">e-Library</button></a>
+          <a class="menu-list" href="#"><button class="button-set">Dokumen Pustaka</button></a>
+          <a class="menu-list" href="#"><button class="button-set">e-Resource</button></a>
+          <a class="menu-list" href="#"><button class="button-set">Gallery</button></a>
+          <a class="menu-list" href="#"><button class="button-set">FAQ</button></a>
+          <a class="menu-list" href="#"><button class="button-set">Arsip Dokumen</button></a>
+        </div>
+        <img src="../../assets/logo/jr-logo.png" alt="">
+      </section>
+      
+      <!-- FILTER AND BREADCRUMBS --ir -->
+      <section id="gallery-sidebar">
+        <div class="gallery-sidebar-box shadow-bottom-right" id="gallery-sidebar-category">
+          <label class="gallery-sidebar-box-title" id="gallery-sidebar-category-label">Category</label>
+          <div class="gallery-sidebar-box-lists" id="gallery-sidebar-category-lists"></div>
+        </div>
+        <div class="gallery-sidebar-box" id="gallery-sidebar-branch">
+          <label class="gallery-sidebar-box-title" id="gallery-sidebar-branch-label">Branch</label>
+          <div class="gallery-sidebar-box-lists" id="gallery-sidebar-branch-lists"></div>
+        </div>
+      </section>
+      
+      <!-- FILTER SECTION --ir -->
+      <section id="filter-file-gallery">
+        <span id="title-branch"></span>
+        <section class="basic-flex">
+          <div class="search-input basic-flex"><i class="fas fa-search"></i><input type="text" placeholder="Search category"></div> 
+          <div id="gallery-layout" class="basic-flex">
+            <button value="list" class="gallery-layout-opt"><i class='bx bx-list-ul' ></i></button>
+            <button value="grid" class="gallery-layout-opt active"><i class='bx bxs-grid-alt'></i></button>
+          </div>
+        </section>
+      </section>
+    
+      <!-- ALL FILES SECTION --ir -->
+      <section class="gallery-section" id="gallery-favorite">
+        <span class="head-tite-menu">Favorites</span>
+        <section class="content-box content-all-favorite"></section>
+      </section>
+    
+      <!-- CATEGORY GROUP GALLERY SECTION --ir -->
+      <section class="gallery-section" id="gallery-category">
+        <span class="head-tite-menu">Category</span>
+        <section class="content-box content-all-category"></section>
+      </section>
+    
+      <!-- FOLDER GROUP GALLERY SECTION --ir -->
+      <section class="gallery-section" id="gallery-folder">
+        <span class="head-tite-menu">Folder</span>
+        <section class="content-box content-all-folder"></section>
+      </section>
+    </section>
+    
+  </main>
+  <script src="../../views/gallery/mainFuncs.js"></script>
+  <script src="../../views/gallery/gallery.js"></script>
+</body>
+</html>
+
+{{end}}
